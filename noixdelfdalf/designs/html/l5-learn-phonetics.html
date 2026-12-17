@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>系统学习 · 语音发音</title><link rel="stylesheet" href="final.css"><style>
+body.tall{height:auto;overflow:visible}
+.band{background:var(--peach);padding-bottom:26px}
+.band .nav{background:transparent}
+.band .head{display:flex;align-items:flex-end;padding:14px 64px 0}
+.band .k{font-family:var(--fr);font-weight:700;font-size:20px;color:var(--orange)}
+.band h1{font-family:var(--fr);font-weight:700;font-size:54px;line-height:1.1;color:var(--green);transform:rotate(-1.2deg);transform-origin:left bottom;margin:2px 0 4px}
+.band .zh{font-family:var(--zh);font-size:19px;color:var(--navy)}
+.band .r{margin-left:auto;text-align:right}
+.band .r .d{font-family:var(--fr);font-weight:700;font-size:28px;color:var(--orange)}
+.band .r small{display:block;font-family:var(--zh);font-size:14px;color:var(--navy);margin-top:2px}
+.wall{background:linear-gradient(var(--mint-line) 1.5px,transparent 1.5px) 0 0/68px 52px,linear-gradient(90deg,var(--mint-line) 1.5px,transparent 1.5px) 0 0/68px 52px,var(--mint);padding:26px 64px 40px}
+.card{position:relative;border-radius:22px;background:var(--paper);padding:26px 30px}
+.lab{font-family:var(--fr);font-weight:700;font-size:18px;color:var(--lc,var(--blue))}
+.h2{font-family:var(--zh);font-size:25px;font-weight:700;margin:2px 0 4px}
+.sub{font-size:13px;color:var(--soft)}
+.frm{position:relative;border-radius:12px;padding:6px}
+.frm .img{position:absolute;inset:6px;border-radius:8px;background:var(--img)}
+.chipb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 14px;border-radius:30px;font-family:var(--zh);font-size:13px;position:relative;white-space:nowrap}
+.chipb.on{background:var(--navy);color:var(--cream)}
+.mode{display:inline-flex;gap:4px;padding:4px;border-radius:30px;position:relative;background:var(--paper)}
+.mode a{font-family:var(--zh);font-size:13px;padding:5px 14px;border-radius:30px;color:var(--soft)}
+.mode a.on{background:var(--navy);color:var(--cream)}
+.tag{font-family:var(--zh);font-size:11px;color:var(--soft);border:1.5px dashed #d8b9a6;border-radius:20px;padding:2px 9px}
+.fr-t{font-family:var(--serif)}
+.zh-t{font-family:var(--zh);color:var(--ink2)}
+.meta{display:flex;gap:14px;align-items:center;font-size:12px;color:var(--soft)}
+.meta span{display:flex;gap:5px;align-items:center}
+.ul{border-bottom:2.5px solid var(--orange);padding-bottom:1px}
+
+.lv{position:relative;display:inline-grid;place-items:center;min-width:40px;height:26px;padding:0 8px;border-radius:20px;font-family:var(--fr);font-weight:700;font-size:14px;color:var(--ink2);white-space:nowrap}
+.lv.mine{color:var(--orange);background:#fdf1e6}
+.st{font-family:var(--zh);font-size:12px;white-space:nowrap}
+.st.done{color:var(--green)}.st.now{color:var(--orange)}.st.todo{color:var(--faint)}
+.myl{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 6px 0 16px;border-radius:30px;position:relative;background:var(--paper);font-family:var(--zh);font-size:14px}
+.myl a{font-size:12px;color:var(--soft);padding:0 10px}
+
+.fl a{font-family:var(--fr)!important;font-weight:700;font-size:14px!important;padding:4px 12px!important}
+.sb{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:30px;position:relative;font-size:12.5px;color:var(--soft);background:var(--cream)}
+
+.gp{display:grid;grid-template-columns:320px 1fr;gap:22px;align-items:start}
+.pgs{padding:20px 16px}
+.pgi{position:relative;display:grid;grid-template-columns:1fr auto;padding:10px 12px;border-radius:12px;margin-top:4px}
+.pgi .fr-t{font-size:15.5px}.pgi small{grid-column:1;font-size:12.5px}.pgi .rg{grid-row:1/3;grid-column:2;align-self:center;font-size:15px;color:var(--ink2)}
+.pgi.on{background:#fdf1e6}
+.vh{display:flex;align-items:flex-end;gap:20px;margin-bottom:10px}
+.snd{display:grid;grid-template-columns:120px 1fr 60px 60px 40px;gap:14px;align-items:center;padding:16px 4px;border-bottom:1px dashed var(--rule)}
+.ipa{font-family:var(--serif);font-size:36px;color:var(--red)}
+.sp{font-size:13px}.sp b{font-weight:400;font-size:15px}
+.ws{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.w{position:relative;padding:4px 12px;border-radius:20px;font-size:15px}
+.pl{width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center}
+.rec{display:flex;align-items:center;gap:14px;margin-top:18px;padding:16px 20px;border-radius:16px;background:var(--cream);color:var(--red)}
+.rec .sub{display:block;font-size:12.5px}</style></head>
+<body class="tall"><svg width="0" height="0" style="position:absolute"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="1" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
+<filter id="wob2"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="1" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+
+<div class="band" style="padding-bottom:20px"><header class="nav"><a class="brand"><img src="../assets/hutao-logo.png" alt=""><span><b>胡桃法语</b><small>Maison Noix</small></span></a>
+<nav class="links"><a class="">首页<i>Accueil</i></a><a class="on">系统学习<i>Apprendre</i></a><a class="">法国新闻<i>Actualités</i></a><a class="">题库练习<i>S’exercer</i></a><a class="">找老师<i>Professeurs</i></a></nav><span class="search"><svg class="i" style="width:14px;height:14px;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>搜索语法、词汇、动词<i class="hb "></i></span><span class="me">M<i class="hb "></i></span></header><div class="head"><div><span class="k">Apprendre › Phonétique</span><h1 style="font-size:46px">Bien prononcer.</h1><div class="zh">按音的类型排列，每节都有跟读录音；难度标在每一节上。</div></div>
+<div class="r"><div class="d">12%</div><small>已学 4 / 36 节</small></div></div></div>
+<div class="wall"><div class="gp">
+<aside class="card pgs"><i class="hb "></i><span class="lab" style="--lc:var(--red)">Les sons · 发音分类</span><div class="pgi"><span class="fr-t">Les voyelles orales</span><small class="zh-t">口腔元音 · 12 节</small><span class="fr rg">A1 – A2</span></div><div class="pgi on"><span class="fr-t">Les voyelles nasales</span><small class="zh-t">鼻化元音 · 4 节</small><span class="fr rg">A1 – A2</span><i class="hb " style="--bc:var(--orange)"></i></div><div class="pgi"><span class="fr-t">Les semi-voyelles</span><small class="zh-t">半元音 · 3 节</small><span class="fr rg">A2</span></div><div class="pgi"><span class="fr-t">Les consonnes</span><small class="zh-t">辅音 · 9 节</small><span class="fr rg">A1 – B1</span></div><div class="pgi"><span class="fr-t">Liaison et enchaînement</span><small class="zh-t">联诵与连读 · 4 节</small><span class="fr rg">A2 – B2</span></div><div class="pgi"><span class="fr-t">L’intonation</span><small class="zh-t">语调 · 4 节</small><span class="fr rg">B1 – C1</span></div></aside>
+<section class="card"><i class="hb "></i><div class="vh"><div><span class="lab" style="--lc:var(--red)">Les voyelles nasales</span><h2 class="h2">鼻化元音</h2><p class="sub">发音时让气流同时从口腔和鼻腔出来。法语有 3 个常用鼻化元音。</p></div><span class="mode fl" style="margin-left:auto"><a class="on">全部</a><a class="">A1</a><a class="">A2</a><a class="">B1</a><a class="">B2</a><a class="">C1</a><a class="">C2</a><i class="hb "></i></span></div>
+<div class="lst"><div class="snd"><span class="ipa">[ɑ̃]</span><div class="sm"><div class="sp zh-t">拼写：<b class="fr-t">an · en · am · em</b></div><div class="ws"><span class="w fr-t">enfant<i class="hb " style="--bc:#cfc6bb"></i></span><span class="w fr-t">temps<i class="hb " style="--bc:#cfc6bb"></i></span><span class="w fr-t">chambre<i class="hb " style="--bc:#cfc6bb"></i></span></div></div><span class="lv">A1<i class="hb " style="--bc:#bfb6aa"></i></span><span class="st done">已学</span><span class="pl"><svg class="i" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span></div><div class="snd"><span class="ipa">[ɔ̃]</span><div class="sm"><div class="sp zh-t">拼写：<b class="fr-t">on · om</b></div><div class="ws"><span class="w fr-t">bonjour<i class="hb " style="--bc:#cfc6bb"></i></span><span class="w fr-t">nombre<i class="hb " style="--bc:#cfc6bb"></i></span><span class="w fr-t">maison<i class="hb " style="--bc:#cfc6bb"></i></span></div></div><span class="lv">A1<i class="hb " style="--bc:#bfb6aa"></i></span><span class="st done">已学</span><span class="pl"><svg class="i" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span></div><div class="snd"><span class="ipa">[ɛ̃]</span><div class="sm"><div class="sp zh-t">拼写：<b class="fr-t">in · ain · ein · un</b></div><div class="ws"><span class="w fr-t">vin<i class="hb " style="--bc:#cfc6bb"></i></span><span class="w fr-t">pain<i class="hb " style="--bc:#cfc6bb"></i></span><span class="w fr-t">plein<i class="hb " style="--bc:#cfc6bb"></i></span><span class="w fr-t">lundi<i class="hb " style="--bc:#cfc6bb"></i></span></div></div><span class="lv">A2<i class="hb " style="--bc:#bfb6aa"></i></span><span class="st now">学习中</span><span class="pl"><svg class="i" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span></div><div class="snd"><span class="ipa">[ɑ̃ / ɔ̃ / ɛ̃]</span><div class="sm"><div class="sp zh-t">拼写：<b class="fr-t">三个鼻音对比</b></div><div class="ws"><span class="w fr-t">vent · vont · vin<i class="hb " style="--bc:#cfc6bb"></i></span><span class="w fr-t">blanc · blond · brin<i class="hb " style="--bc:#cfc6bb"></i></span></div></div><span class="lv mine">B1<i class="hb " style="--bc:var(--orange)"></i></span><span class="st todo">未学</span><span class="pl"><svg class="i" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span></div></div>
+<div class="rec"><svg class="i" style="width:16px;height:16px;" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg><div><b class="zh-t" style="color:var(--navy)">跟读练习</b><span class="sub">录一句 « Un bon vin blanc »，和原声对比</span></div><a class="chipb on" style="margin-left:auto"><svg class="i" style="width:12px;height:12px;" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg> 开始录音</a></div></section></div></div>
+</body></html>

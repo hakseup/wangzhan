@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>系统学习 · 知识点</title><link rel="stylesheet" href="final.css"><style>
+body.tall{height:auto;overflow:visible}
+.band{background:var(--peach);padding-bottom:26px}
+.band .nav{background:transparent}
+.band .head{display:flex;align-items:flex-end;padding:14px 64px 0}
+.band .k{font-family:var(--fr);font-weight:700;font-size:20px;color:var(--orange)}
+.band h1{font-family:var(--fr);font-weight:700;font-size:54px;line-height:1.1;color:var(--green);transform:rotate(-1.2deg);transform-origin:left bottom;margin:2px 0 4px}
+.band .zh{font-family:var(--zh);font-size:19px;color:var(--navy)}
+.band .r{margin-left:auto;text-align:right}
+.band .r .d{font-family:var(--fr);font-weight:700;font-size:28px;color:var(--orange)}
+.band .r small{display:block;font-family:var(--zh);font-size:14px;color:var(--navy);margin-top:2px}
+.wall{background:linear-gradient(var(--mint-line) 1.5px,transparent 1.5px) 0 0/68px 52px,linear-gradient(90deg,var(--mint-line) 1.5px,transparent 1.5px) 0 0/68px 52px,var(--mint);padding:26px 64px 40px}
+.card{position:relative;border-radius:22px;background:var(--paper);padding:26px 30px}
+.lab{font-family:var(--fr);font-weight:700;font-size:18px;color:var(--lc,var(--blue))}
+.h2{font-family:var(--zh);font-size:25px;font-weight:700;margin:2px 0 4px}
+.sub{font-size:13px;color:var(--soft)}
+.frm{position:relative;border-radius:12px;padding:6px}
+.frm .img{position:absolute;inset:6px;border-radius:8px;background:var(--img)}
+.chipb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 14px;border-radius:30px;font-family:var(--zh);font-size:13px;position:relative;white-space:nowrap}
+.chipb.on{background:var(--navy);color:var(--cream)}
+.mode{display:inline-flex;gap:4px;padding:4px;border-radius:30px;position:relative;background:var(--paper)}
+.mode a{font-family:var(--zh);font-size:13px;padding:5px 14px;border-radius:30px;color:var(--soft)}
+.mode a.on{background:var(--navy);color:var(--cream)}
+.tag{font-family:var(--zh);font-size:11px;color:var(--soft);border:1.5px dashed #d8b9a6;border-radius:20px;padding:2px 9px}
+.fr-t{font-family:var(--serif)}
+.zh-t{font-family:var(--zh);color:var(--ink2)}
+.meta{display:flex;gap:14px;align-items:center;font-size:12px;color:var(--soft)}
+.meta span{display:flex;gap:5px;align-items:center}
+.ul{border-bottom:2.5px solid var(--orange);padding-bottom:1px}
+
+.lv{position:relative;display:inline-grid;place-items:center;min-width:40px;height:26px;padding:0 8px;border-radius:20px;font-family:var(--fr);font-weight:700;font-size:14px;color:var(--ink2);white-space:nowrap}
+.lv.mine{color:var(--orange);background:#fdf1e6}
+.st{font-family:var(--zh);font-size:12px;white-space:nowrap}
+.st.done{color:var(--green)}.st.now{color:var(--orange)}.st.todo{color:var(--faint)}
+.myl{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 6px 0 16px;border-radius:30px;position:relative;background:var(--paper);font-family:var(--zh);font-size:14px}
+.myl a{font-size:12px;color:var(--soft);padding:0 10px}
+
+.fl a{font-family:var(--fr)!important;font-weight:700;font-size:14px!important;padding:4px 12px!important}
+.sb{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:30px;position:relative;font-size:12.5px;color:var(--soft);background:var(--cream)}
+
+.band h1{margin:2px 0}
+.gl{display:grid;grid-template-columns:1fr 380px;gap:22px;align-items:start}
+.les{padding:26px 36px}
+.tabs2{display:flex;gap:26px;border-bottom:1px dashed var(--rule)}
+.tabs2 a{font-family:var(--zh);font-size:15px;color:var(--soft);padding-bottom:10px;position:relative}
+.tabs2 a.on{color:var(--navy)}.tabs2 a.on:after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:3px;border-radius:3px;background:var(--orange);filter:url(#wob)}
+.exs{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--rule)}
+.exs .pl{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center;flex-shrink:0}
+.exs p{font-size:20px;line-height:1.5}.exs p b{color:var(--green);border-bottom:2.5px solid var(--orange);font-weight:400}.exs small{font-size:14px}
+.exs .tg2{margin-left:auto;font-family:var(--zh);font-size:12.5px;color:var(--ink2);background:var(--cream);border-radius:20px;padding:3px 12px}
+.nx{display:flex;margin-top:22px}
+.sd{display:flex;flex-direction:column;gap:20px}
+.kp2{position:relative;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px}
+.kp2>div{flex:1}.kp2 b{display:block;font-weight:400;font-size:15px}.kp2 small{font-size:12.5px}
+.kp2.cur{background:#fdf1e6}</style></head>
+<body class="tall"><svg width="0" height="0" style="position:absolute"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="1" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
+<filter id="wob2"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="1" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+
+<div class="band" style="padding-bottom:20px"><header class="nav"><a class="brand"><img src="../assets/hutao-logo.png" alt=""><span><b>胡桃法语</b><small>Maison Noix</small></span></a>
+<nav class="links"><a class="">首页<i>Accueil</i></a><a class="on">系统学习<i>Apprendre</i></a><a class="">法国新闻<i>Actualités</i></a><a class="">题库练习<i>S’exercer</i></a><a class="">找老师<i>Professeurs</i></a></nav><span class="search"><svg class="i" style="width:14px;height:14px;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>搜索语法、词汇、动词<i class="hb "></i></span><span class="me">M<i class="hb "></i></span></header><div class="head"><div><span class="k">Apprendre › Grammaire › Les modes</span>
+<div style="display:flex;align-items:center;gap:18px"><h1 style="font-size:46px">Le subjonctif présent</h1><span class="lv mine">B1<i class="hb " style="--bc:var(--orange)"></i></span></div><div class="zh">虚拟式现在时 · 语法 · 语式第 3 个知识点 · 约 15 分钟</div></div>
+<div class="r"><div class="d">3 / 5</div><small>本节进度</small></div></div></div>
+<div class="wall"><div class="gl">
+<article class="card les"><i class="hb "></i>
+<div class="tabs2"><a class="">1 什么时候用</a><a class="">2 怎么变位</a><a class="on">3 例句</a><a class="">4 常见错误</a><a class="">5 配套练习</a></div>
+<h3 class="zh-t" style="color:var(--navy);font-size:20px;margin:18px 0 6px">例句：听一听，跟读</h3><p class="sub">虚拟式用在表示愿望、情感、必要和怀疑的从句里，从句由 que 引出。</p>
+<div class="exs"><span class="pl"><svg class="i" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span><div><p class="fr-t">Il faut que tu <b>prennes</b> le train de huit heures.</p><small class="zh-t">你得坐八点的火车。</small></div><span class="tg2">必要</span></div><div class="exs"><span class="pl"><svg class="i" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span><div><p class="fr-t">Je veux que vous <b>soyez</b> à l’heure.</p><small class="zh-t">我希望你们准时。</small></div><span class="tg2">愿望</span></div><div class="exs"><span class="pl"><svg class="i" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span><div><p class="fr-t">Elle est contente que nous <b>venions</b> dîner.</p><small class="zh-t">我们来吃晚饭，她很高兴。</small></div><span class="tg2">情感</span></div><div class="exs"><span class="pl"><svg class="i" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span><div><p class="fr-t">Je doute qu’il <b>sache</b> la réponse.</p><small class="zh-t">我怀疑他知道答案。</small></div><span class="tg2">怀疑</span></div>
+<div class="nx"><a class="chipb"><svg class="i" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg> 2 怎么变位<i class="hb "></i></a><a class="chipb on" style="margin-left:auto">4 常见错误 <svg class="i" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></article>
+<aside class="sd">
+<div class="card"><i class="hb "></i><span class="lab" style="--lc:var(--green)">Avant · 先学过这些更容易</span><div class="kp2"><div><b class="fr-t">Le présent</b><small class="zh-t">现在时</small></div><span class="lv">A1<i class="hb " style="--bc:#bfb6aa"></i></span><span class="st done">已学</span></div><div class="kp2"><div><b class="fr-t">L’impératif</b><small class="zh-t">命令式</small></div><span class="lv">A2<i class="hb " style="--bc:#bfb6aa"></i></span><span class="st done">已学</span></div></div>
+<div class="card"><i class="hb "></i><span class="lab" style="--lc:var(--orange)">Dans ce chapitre · 同章知识点</span><p class="sub" style="margin:4px 0 6px">语式 · 6 个知识点，难度从 A2 到 B2</p><div class="kp2"><div><b class="fr-t">Le conditionnel présent</b><small class="zh-t">条件式现在时</small></div><span class="lv mine">B1<i class="hb " style="--bc:var(--orange)"></i></span></div><div class="kp2"><div><b class="fr-t">Le conditionnel passé</b><small class="zh-t">条件式过去时</small></div><span class="lv">B2<i class="hb " style="--bc:#bfb6aa"></i></span></div><div class="kp2 cur"><div><b class="fr-t">Le subjonctif présent</b><small class="zh-t">虚拟式现在时</small></div><span class="lv mine">B1<i class="hb " style="--bc:var(--orange)"></i></span><i class="hb " style="--bc:var(--orange)"></i></div><div class="kp2"><div><b class="fr-t">Subjonctif après les conjonctions</b><small class="zh-t">连词后的虚拟式</small></div><span class="lv">B2<i class="hb " style="--bc:#bfb6aa"></i></span></div><div class="kp2"><div><b class="fr-t">Subjonctif ou indicatif ?</b><small class="zh-t">虚拟式还是直陈式</small></div><span class="lv">B2<i class="hb " style="--bc:#bfb6aa"></i></span></div><div class="kp2"><div><b class="fr-t">L’impératif</b><small class="zh-t">命令式</small></div><span class="lv">A2<i class="hb " style="--bc:#bfb6aa"></i></span></div></div>
+<div class="card"><i class="hb "></i><span class="lab" style="--lc:var(--plum)">Voir aussi · 相关</span>
+<div class="kp2"><div><b class="fr-t">prendre · subjonctif</b><small class="zh-t">动词变位 › prendre</small></div><span class="lv mine">B1<i class="hb " style="--bc:var(--orange)"></i></span></div>
+<div class="kp2"><div><b class="fr-t">Expression de la volonté</b><small class="zh-t">词汇 › 情感与人际</small></div><span class="lv mine">B1<i class="hb " style="--bc:var(--orange)"></i></span></div></div>
+</aside></div></div>
+</body></html>
