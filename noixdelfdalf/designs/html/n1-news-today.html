@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>法国新闻 · 今日一期</title><link rel="stylesheet" href="final.css"><style>
+body.tall{height:auto;overflow:visible}
+.band{background:var(--peach);padding-bottom:26px}
+.band .nav{background:transparent}
+.band .head{display:flex;align-items:flex-end;padding:14px 64px 0}
+.band .k{font-family:var(--fr);font-weight:700;font-size:20px;color:var(--orange)}
+.band h1{font-family:var(--fr);font-weight:700;font-size:54px;line-height:1.1;color:var(--green);transform:rotate(-1.2deg);transform-origin:left bottom;margin:2px 0 4px}
+.band .zh{font-family:var(--zh);font-size:19px;color:var(--navy)}
+.band .r{margin-left:auto;text-align:right}
+.band .r .d{font-family:var(--fr);font-weight:700;font-size:28px;color:var(--orange)}
+.band .r small{display:block;font-family:var(--zh);font-size:14px;color:var(--navy);margin-top:2px}
+.wall{background:linear-gradient(var(--mint-line) 1.5px,transparent 1.5px) 0 0/68px 52px,linear-gradient(90deg,var(--mint-line) 1.5px,transparent 1.5px) 0 0/68px 52px,var(--mint);padding:26px 64px 40px}
+.card{position:relative;border-radius:22px;background:var(--paper);padding:26px 30px}
+.lab{font-family:var(--fr);font-weight:700;font-size:18px;color:var(--lc,var(--blue))}
+.h2{font-family:var(--zh);font-size:25px;font-weight:700;margin:2px 0 4px}
+.sub{font-size:13px;color:var(--soft)}
+.frm{position:relative;border-radius:12px;padding:6px}
+.frm .img{position:absolute;inset:6px;border-radius:8px;background:var(--img)}
+.chipb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 14px;border-radius:30px;font-family:var(--zh);font-size:13px;position:relative;white-space:nowrap}
+.chipb.on{background:var(--navy);color:var(--cream)}
+.mode{display:inline-flex;gap:4px;padding:4px;border-radius:30px;position:relative;background:var(--paper)}
+.mode a{font-family:var(--zh);font-size:13px;padding:5px 14px;border-radius:30px;color:var(--soft)}
+.mode a.on{background:var(--navy);color:var(--cream)}
+.tag{font-family:var(--zh);font-size:11px;color:var(--soft);border:1.5px dashed #d8b9a6;border-radius:20px;padding:2px 9px}
+.fr-t{font-family:var(--serif)}
+.zh-t{font-family:var(--zh);color:var(--ink2)}
+.meta{display:flex;gap:14px;align-items:center;font-size:12px;color:var(--soft)}
+.meta span{display:flex;gap:5px;align-items:center}
+.ul{border-bottom:2.5px solid var(--orange);padding-bottom:1px}
+
+.g1{display:grid;grid-template-columns:1fr 390px;gap:22px}
+.lw{display:grid;grid-template-columns:400px 1fr;gap:28px;margin-top:16px}
+.lt h2{font-size:32px;font-weight:400;line-height:1.25}
+.chap{font-size:17px;line-height:1.75;margin:16px 0 6px}
+.side{display:flex;flex-direction:column;gap:22px}
+.tip .ex{font-size:27px;line-height:1.2;color:var(--navy);margin:10px 0 8px}
+.tip .eg{font-style:italic;font-size:14.5px;line-height:1.7;margin-top:10px;color:var(--ink2)}
+.tip .acts{display:flex;gap:16px;margin-top:12px;font-size:12px;color:var(--soft)}.tip .acts span{display:flex;gap:5px;align-items:center}
+.g2{display:grid;grid-template-columns:1fr 390px;gap:22px;margin-top:22px}
+.brs{margin-top:10px}
+.br{display:flex;align-items:flex-start;gap:20px;padding:14px 0;border-bottom:1px dashed var(--rule)}.br:last-child{border:0}
+.br .t{font-size:19px;width:58px;padding-top:2px}.br .f{font-size:17px;line-height:1.4}.br .z{font-size:14px;margin-top:3px}
+.br .go{margin-left:auto;color:var(--soft);padding-top:4px}
+.au{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--rule)}
+.au .pb{width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center;flex-shrink:0}
+.au b{display:block;font-weight:400;font-size:15px}.au small{font-size:12px;color:var(--soft)}.au .num{margin-left:auto;font-size:16px}
+.g3,.g4{margin-top:26px}
+.lgs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.lgc{background:var(--paper);border-radius:22px;padding:14px 14px 18px;position:relative}
+.lgc h4{font-weight:400;font-size:19px;line-height:1.3;margin:12px 4px 4px}.lgc .zh-t,.lgc .meta{margin-left:4px}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.day{position:relative;background:var(--paper);border-radius:18px;padding:14px 16px}
+.day b{font-size:30px;line-height:1}.day small{font-size:13px;color:var(--soft);margin-left:6px}.day p{font-size:14.5px;line-height:1.4;margin-top:8px}</style></head>
+<body class="tall"><svg width="0" height="0" style="position:absolute"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="1" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
+<filter id="wob2"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="1" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+
+<div class="band"><header class="nav"><a class="brand"><img src="../assets/hutao-logo.png" alt=""><span><b>胡桃法语</b><small>Maison Noix</small></span></a>
+<nav class="links"><a class="">首页<i>Accueil</i></a><a class="">系统学习<i>Apprendre</i></a><a class="on">法国新闻<i>Actualités</i></a><a class="">题库练习<i>S’exercer</i></a><a class="">找老师<i>Professeurs</i></a></nav><span class="search"><svg class="i" style="width:14px;height:14px;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>搜索新闻、词汇、表达<i class="hb "></i></span><span class="me">M<i class="hb "></i></span></header><div class="head"><div><span class="k">Actualités · 法国新闻</span><h1>La France, chaque matin.</h1><div class="zh">每天早上，读懂一点法国。法文原文、中法对照，点词就能查。</div></div>
+<div class="r"><div class="d">jeu. 17 déc.</div><small>第 128 期 · 今日 1 篇头条 · 4 条快讯 · 2 段音频</small></div></div></div>
+<div class="wall">
+<div class="g1">
+<article class="card lead"><i class="hb "></i>
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="lab" style="--lc:var(--orange)">À la une · 今日头条</span><span class="tag">示例内容</span></div>
+<div class="lw"><div class="frm" style="--img:url(../assets/paris-haze.png) 40% 55%/cover;height:372px"><div class="img"></div><i class="hb thick" style="--bc:var(--orange)"></i></div>
+<div class="lt"><h2 class="fr-t">À Strasbourg, le marché de Noël ouvre ses chalets</h2><div class="zh-t" style="font-size:18px;margin-top:4px">斯特拉斯堡圣诞集市开张</div>
+<p class="fr-t chap">Plus de trois cents chalets s’installent au pied de la cathédrale, entre <span class="ul">vin chaud</span> et bredele.</p>
+<p class="zh-t" style="font-size:14px;line-height:1.8">三百多个木屋摊位在大教堂脚下摆开，热红酒和阿尔萨斯小饼干的香气飘满广场。</p>
+<div class="meta" style="margin-top:14px"><span><svg class="i" style="width:12px;height:12px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 4 分钟</span><span><svg class="i" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg> 原声朗读 3:10</span><span><svg class="i" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4M2 10h4M2 14h4M2 18h4"/><path d="M21.4 5.6a2.1 2.1 0 1 0-3-3l-5 5-1 4 4-1z"/></svg> 本文表达 <b class="num">6</b></span></div>
+<div style="display:flex;gap:10px;margin-top:16px"><a class="chipb on">读法文原文</a><a class="chipb">中法对照<i class="hb "></i></a><a class="chipb"><svg class="i" style="width:11px;height:11px;" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg> 先听一遍<i class="hb "></i></a></div></div></div></article>
+<aside class="side">
+<div class="card tip"><i class="hb "></i><span class="lab" style="--lc:var(--green)">L’expression du jour</span><div class="ex fr">mettre les petits plats dans les grands</div><div class="zh-t">字面是“把小盘子放进大盘子里”，意思是<b>盛情款待、精心准备一桌好菜</b>。</div>
+<div class="fr-t eg">« Pour Noël, ma grand-mère met les petits plats dans les grands. »</div><div class="acts"><span><svg class="i" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg> 听发音</span><span><svg class="i" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> 加入生词本</span></div></div>
+<div class="card tip"><i class="hb "></i><span class="lab" style="--lc:var(--red)">Le savoir-vivre · 生活小贴士</span><div class="zh-t" style="font-size:15px;line-height:1.85;margin-top:6px;color:var(--navy)">在法国的面包店、小店里，进门先说一句 <b class="fr-t">« Bonjour »</b> 再点单。直接说“我要一个……”会显得有点失礼。</div></div>
+</aside></div>
+<div class="g2">
+<section class="card"><i class="hb "></i><div style="display:flex;align-items:baseline;gap:12px"><span class="lab">Brèves · 一分钟快讯</span><span class="sub">按发布时间排列 · 每条都附中文</span></div><div class="brs"><div class="br"><span class="t fr num">07:45</span><div><div class="fr-t f">Vacances de Noël : les gares s’attendent à une forte affluence</div><div class="zh-t z">圣诞假期：各大火车站预计迎来客流高峰</div></div><span class="go"><svg class="i" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div><div class="br"><span class="t fr num">09:10</span><div><div class="fr-t f">Paris : les patinoires d’hiver ouvrent leurs portes</div><div class="zh-t z">巴黎：冬季溜冰场陆续开放</div></div><span class="go"><svg class="i" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div><div class="br"><span class="t fr num">11:30</span><div><div class="fr-t f">Météo : un froid sec attendu en fin de semaine</div><div class="zh-t z">天气：本周末将迎来干冷天气</div></div><span class="go"><svg class="i" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div><div class="br"><span class="t fr num">14:00</span><div><div class="fr-t f">Boulangeries : la galette des rois arrive déjà en vitrine</div><div class="zh-t z">面包店：国王饼已经提前上架</div></div><span class="go"><svg class="i" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div></div></section>
+<section class="card"><i class="hb "></i><span class="lab" style="--lc:var(--plum)">À écouter · 今日音频</span>
+<div class="au"><span class="pb"><svg class="i" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span><div><b class="fr-t">Le journal en cinq minutes</b><small>5 分钟新闻 · 慢速 · 带文稿</small></div><span class="num">05:00</span></div>
+<div class="au"><span class="pb"><svg class="i" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span><div><b class="fr-t">Une rue, une histoire : la rue Mouffetard</b><small>一条街，一段故事 · 中法字幕</small></div><span class="num">08:40</span></div>
+<p class="sub" style="margin-top:12px;line-height:1.7">每段音频都可以逐句暂停、看对照文稿，听不清的词点一下就能查。</p></section></div>
+<section class="g3"><div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px"><span class="lab" style="--lc:var(--orange)">Grand format · 周末长读</span><span class="sub">慢慢读的深度文章，每周六更新</span></div><div class="lgs"><div class="lgc"><div class="frm" style="--img:url(../assets/paris-haze.png) 20% 80%/260%;height:170px"><div class="img"></div><i class="hb thick" style="--bc:var(--orange)"></i></div>
+<h4 class="fr-t">Pourquoi les Français aiment tant les marchés</h4><div class="zh-t" style="font-size:14px">法国人为什么这么爱逛集市</div><div class="meta" style="margin-top:8px"><span><svg class="i" style="width:12px;height:12px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 12 分钟</span><span>中法对照</span></div></div><div class="lgc"><div class="frm" style="--img:url(../assets/arc-haze.png) 10% 95%/260%;height:170px"><div class="img"></div><i class="hb thick" style="--bc:var(--orange)"></i></div>
+<h4 class="fr-t">Une journée dans un café de quartier</h4><div class="zh-t" style="font-size:14px">街角咖啡馆的一天</div><div class="meta" style="margin-top:8px"><span><svg class="i" style="width:12px;height:12px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 9 分钟</span><span>中法对照</span></div></div><div class="lgc"><div class="frm" style="--img:url(../assets/arc-haze.png) 75% 30%/260%;height:170px"><div class="img"></div><i class="hb thick" style="--bc:var(--orange)"></i></div>
+<h4 class="fr-t">La bise : combien, et où ?</h4><div class="zh-t" style="font-size:14px">贴面礼：亲几下？各地不一样</div><div class="meta" style="margin-top:8px"><span><svg class="i" style="width:12px;height:12px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 7 分钟</span><span>中法对照</span></div></div></div></section>
+<section class="g4"><div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px"><span class="lab" style="--lc:var(--navy)">Les éditions précédentes · 往期</span><span class="sub">按日期翻阅，每天一期</span><a class="chipb" style="margin-left:auto"><svg class="i" style="width:13px;height:13px;" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> 打开日历<i class="hb "></i></a></div><div class="days"><div class="day"><b class="fr num">16</b><small class="fr">mer. déc.</small><p class="fr-t">Les Français et la sieste</p><i class="hb "></i></div><div class="day"><b class="fr num">15</b><small class="fr">mar. déc.</small><p class="fr-t">Le retour des vélos-cargos</p><i class="hb "></i></div><div class="day"><b class="fr num">14</b><small class="fr">lun. déc.</small><p class="fr-t">Que mange-t-on à Noël en Provence ?</p><i class="hb "></i></div><div class="day"><b class="fr num">13</b><small class="fr">dim. déc.</small><p class="fr-t">Le dimanche, les boulangeries ouvrent</p><i class="hb "></i></div><div class="day"><b class="fr num">12</b><small class="fr">sam. déc.</small><p class="fr-t">Montmartre sous la neige</p><i class="hb "></i></div></div></section>
+</div>
+</body></html>
