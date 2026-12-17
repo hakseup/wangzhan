@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>系统学习 · 首页</title><link rel="stylesheet" href="final.css"><style>
+body.tall{height:auto;overflow:visible}
+.band{background:var(--peach);padding-bottom:26px}
+.band .nav{background:transparent}
+.band .head{display:flex;align-items:flex-end;padding:14px 64px 0}
+.band .k{font-family:var(--fr);font-weight:700;font-size:20px;color:var(--orange)}
+.band h1{font-family:var(--fr);font-weight:700;font-size:54px;line-height:1.1;color:var(--green);transform:rotate(-1.2deg);transform-origin:left bottom;margin:2px 0 4px}
+.band .zh{font-family:var(--zh);font-size:19px;color:var(--navy)}
+.band .r{margin-left:auto;text-align:right}
+.band .r .d{font-family:var(--fr);font-weight:700;font-size:28px;color:var(--orange)}
+.band .r small{display:block;font-family:var(--zh);font-size:14px;color:var(--navy);margin-top:2px}
+.wall{background:linear-gradient(var(--mint-line) 1.5px,transparent 1.5px) 0 0/68px 52px,linear-gradient(90deg,var(--mint-line) 1.5px,transparent 1.5px) 0 0/68px 52px,var(--mint);padding:26px 64px 40px}
+.card{position:relative;border-radius:22px;background:var(--paper);padding:26px 30px}
+.lab{font-family:var(--fr);font-weight:700;font-size:18px;color:var(--lc,var(--blue))}
+.h2{font-family:var(--zh);font-size:25px;font-weight:700;margin:2px 0 4px}
+.sub{font-size:13px;color:var(--soft)}
+.frm{position:relative;border-radius:12px;padding:6px}
+.frm .img{position:absolute;inset:6px;border-radius:8px;background:var(--img)}
+.chipb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 14px;border-radius:30px;font-family:var(--zh);font-size:13px;position:relative;white-space:nowrap}
+.chipb.on{background:var(--navy);color:var(--cream)}
+.mode{display:inline-flex;gap:4px;padding:4px;border-radius:30px;position:relative;background:var(--paper)}
+.mode a{font-family:var(--zh);font-size:13px;padding:5px 14px;border-radius:30px;color:var(--soft)}
+.mode a.on{background:var(--navy);color:var(--cream)}
+.tag{font-family:var(--zh);font-size:11px;color:var(--soft);border:1.5px dashed #d8b9a6;border-radius:20px;padding:2px 9px}
+.fr-t{font-family:var(--serif)}
+.zh-t{font-family:var(--zh);color:var(--ink2)}
+.meta{display:flex;gap:14px;align-items:center;font-size:12px;color:var(--soft)}
+.meta span{display:flex;gap:5px;align-items:center}
+.ul{border-bottom:2.5px solid var(--orange);padding-bottom:1px}
+
+.lv{position:relative;display:inline-grid;place-items:center;min-width:40px;height:26px;padding:0 8px;border-radius:20px;font-family:var(--fr);font-weight:700;font-size:14px;color:var(--ink2);white-space:nowrap}
+.lv.mine{color:var(--orange);background:#fdf1e6}
+.st{font-family:var(--zh);font-size:12px;white-space:nowrap}
+.st.done{color:var(--green)}.st.now{color:var(--orange)}.st.todo{color:var(--faint)}
+.myl{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 6px 0 16px;border-radius:30px;position:relative;background:var(--paper);font-family:var(--zh);font-size:14px}
+.myl a{font-size:12px;color:var(--soft);padding:0 10px}
+
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat{display:flex;flex-direction:column;padding:24px 26px}
+.cat .ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--cream);margin-bottom:14px}
+.cat .sub{min-height:40px;line-height:1.6}
+.cat .ft{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px;font-size:15px}
+.cat .rg{font-size:17px;color:var(--ink2)}
+.cat small{margin-top:6px;font-size:12px}
+.g2{display:grid;grid-template-columns:1fr 400px;gap:20px;margin-top:22px}
+.rp{display:flex;align-items:center;gap:22px;margin-top:12px;padding:18px 22px;border-radius:16px;background:#f3f7f1}
+.rp h3{font-weight:400;font-size:26px}.rp .rr{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.sg{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px dashed var(--rule)}.sg:last-child{border:0}
+.sg b{font-weight:400;font-size:17px;margin-right:10px}.sg .zh-t{font-size:14px}.sg .lv{margin-left:auto}.sg .go{color:var(--soft)}
+.lgi{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px dashed var(--rule)}.lgi:last-child{border:0}.lgi small{display:block;font-size:12px}</style></head>
+<body class="tall"><svg width="0" height="0" style="position:absolute"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="1" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
+<filter id="wob2"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="1" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+
+<div class="band"><header class="nav"><a class="brand"><img src="../assets/hutao-logo.png" alt=""><span><b>胡桃法语</b><small>Maison Noix</small></span></a>
+<nav class="links"><a class="">首页<i>Accueil</i></a><a class="on">系统学习<i>Apprendre</i></a><a class="">法国新闻<i>Actualités</i></a><a class="">题库练习<i>S’exercer</i></a><a class="">找老师<i>Professeurs</i></a></nav><span class="search"><svg class="i" style="width:14px;height:14px;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>搜索语法、词汇、动词<i class="hb "></i></span><span class="me">M<i class="hb "></i></span></header><div class="head"><div><span class="k">Apprendre · 系统学习</span><h1>Pas à pas.</h1><div class="zh">先选想学的内容，每个知识点都标了难度。</div></div>
+<div class="r"><span class="myl">我的水平 <b class="fr" style="color:var(--orange);font-size:18px">B1</b><a>修改</a><i class="hb "></i></span><small style="margin-top:8px">只用来推荐，不会隐藏其他难度的内容</small></div></div></div>
+<div class="wall">
+<div class="cats"><div class="card cat"><i class="hb "></i><span class="ico" style="color:var(--green)"><svg class="i" style="width:20px;height:20px;" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><span class="lab" style="--lc:var(--green)">Grammaire</span><h3 class="h2">语法</h3><p class="sub">从冠词到虚拟式，按语法体系排好的 64 个知识点。</p>
+<div class="ft"><span class="zh-t">64 个知识点</span><span class="rg fr">A1 – C2</span></div><div class="bar" style="--bcol:var(--green)"><span style="width:23%"></span></div><small class="sub">已学 23%</small></div><div class="card cat"><i class="hb "></i><span class="ico" style="color:var(--blue)"><svg class="i" style="width:20px;height:20px;" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="lab" style="--lc:var(--blue)">Vocabulaire</span><h3 class="h2">主题词汇</h3><p class="sub">按生活场景组织的 10 个词汇单元，约 1 570 词。</p>
+<div class="ft"><span class="zh-t">10 个场景</span><span class="rg fr">A1 – C1</span></div><div class="bar" style="--bcol:var(--blue)"><span style="width:31%"></span></div><small class="sub">已学 31%</small></div><div class="card cat"><i class="hb "></i><span class="ico" style="color:var(--plum)"><svg class="i" style="width:20px;height:20px;" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="lab" style="--lc:var(--plum)">Conjugaison</span><h3 class="h2">动词变位</h3><p class="sub">120 个常用动词，所有时态的变位表和速练。</p>
+<div class="ft"><span class="zh-t">120 个动词</span><span class="rg fr">A1 – C1</span></div><div class="bar" style="--bcol:var(--plum)"><span style="width:48%"></span></div><small class="sub">已学 48%</small></div><div class="card cat"><i class="hb "></i><span class="ico" style="color:var(--red)"><svg class="i" style="width:20px;height:20px;" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span><span class="lab" style="--lc:var(--red)">Phonétique</span><h3 class="h2">语音发音</h3><p class="sub">音素、连读、联诵和语调，每节附跟读录音。</p>
+<div class="ft"><span class="zh-t">36 节</span><span class="rg fr">A1 – B2</span></div><div class="bar" style="--bcol:var(--red)"><span style="width:12%"></span></div><small class="sub">已学 12%</small></div></div>
+<div class="g2">
+<section class="card"><i class="hb "></i><span class="lab" style="--lc:var(--green)">Reprendre · 继续学习</span>
+<div class="rp"><div><span class="pill ghost" style="margin-bottom:8px">语法 · 语式<i class="hb " style="--bc:#cfc6bb"></i></span><h3 class="fr-t">Le subjonctif présent</h3><div class="zh-t" style="font-size:16px">虚拟式现在时</div></div><span class="lv mine">B1<i class="hb " style="--bc:var(--orange)"></i></span>
+<div class="rr"><div class="bar" style="--bcol:var(--green);width:220px"><span style="width:60%"></span></div><small class="sub">第 3 / 5 节 · 配套练习 6 / 10</small><a class="chipb on" style="margin-top:10px">继续 <svg class="i" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></div>
+<div style="margin-top:18px"><span class="lab" style="--lc:var(--orange)">Pour toi · 适合你的下一步</span><span class="sub" style="margin-left:8px">按你的水平推荐，来自不同分类</span><div style="margin-top:6px"><div class="sg"><span class="pill ghost">语法<i class="hb " style="--bc:#cfc6bb"></i></span><div><b class="fr-t">Les pronoms y et en</b><span class="zh-t">副代词 y 和 en</span></div><span class="lv mine">B1<i class="hb " style="--bc:var(--orange)"></i></span><span class="go"><svg class="i" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div><div class="sg"><span class="pill ghost">变位<i class="hb " style="--bc:#cfc6bb"></i></span><div><b class="fr-t">Le conditionnel présent</b><span class="zh-t">条件式现在时</span></div><span class="lv mine">B1<i class="hb " style="--bc:var(--orange)"></i></span><span class="go"><svg class="i" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div><div class="sg"><span class="pill ghost">词汇<i class="hb " style="--bc:#cfc6bb"></i></span><div><b class="fr-t">La ville · se déplacer</b><span class="zh-t">城市出行</span></div><span class="lv mine">B1<i class="hb " style="--bc:var(--orange)"></i></span><span class="go"><svg class="i" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div><div class="sg"><span class="pill ghost">语法<i class="hb " style="--bc:#cfc6bb"></i></span><div><b class="fr-t">Le discours rapporté</b><span class="zh-t">间接引语</span></div><span class="lv mine">B1<i class="hb " style="--bc:var(--orange)"></i></span><span class="go"><svg class="i" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></div></div></div></section>
+<aside class="card"><i class="hb "></i><span class="lab" style="--lc:var(--navy)">Les niveaux · 难度标签说明</span><p class="sub" style="margin:6px 0 10px">按欧洲语言共同参考框架。橙色是你当前的水平。</p><div class="lgi"><span class="lv">A1<i class="hb " style="--bc:#bfb6aa"></i></span><div><b class="zh-t" style="color:var(--navy)">入门</b><small class="sub">会说简单的自我介绍和日常句子</small></div></div><div class="lgi"><span class="lv">A2<i class="hb " style="--bc:#bfb6aa"></i></span><div><b class="zh-t" style="color:var(--navy)">基础</b><small class="sub">能应付购物、问路等日常场景</small></div></div><div class="lgi"><span class="lv mine">B1<i class="hb " style="--bc:var(--orange)"></i></span><div><b class="zh-t" style="color:var(--navy)">进阶</b><small class="sub">能讲经历、表达看法和计划</small></div></div><div class="lgi"><span class="lv">B2<i class="hb " style="--bc:#bfb6aa"></i></span><div><b class="zh-t" style="color:var(--navy)">中高级</b><small class="sub">能读懂新闻、有条理地论证</small></div></div><div class="lgi"><span class="lv">C1<i class="hb " style="--bc:#bfb6aa"></i></span><div><b class="zh-t" style="color:var(--navy)">高级</b><small class="sub">能读长文、写正式文章</small></div></div><div class="lgi"><span class="lv">C2<i class="hb " style="--bc:#bfb6aa"></i></span><div><b class="zh-t" style="color:var(--navy)">精通</b><small class="sub">接近母语者的理解和表达</small></div></div></aside></div>
+</div>
+</body></html>
