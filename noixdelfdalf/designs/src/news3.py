@@ -309,3 +309,57 @@ article_wide = page('法国新闻 · 文章', band('Actualités › Récits', ''
 .e{display:grid;grid-template-columns:1fr auto 18px;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px dotted var(--rule)}.e b{font-weight:400;font-size:15px}.e span{font-size:13px}.e .pl2{color:var(--faint)}
 .op{font-family:var(--serif);font-size:14px;padding:7px 10px;border-radius:10px;color:var(--ink2);display:flex;gap:6px;align-items:center}.op.on{background:#eef4ef;color:var(--green)}''')
 PAGES['a3-news-article'] = article_wide
+
+# ====================================================================== 1b · 板块首页（改进版）
+def band2():
+    items = ''.join(f'<a class="{"on" if i == 0 else ""}">{z}{f" <i>{f}</i>" if f else ""}{"" if i == 0 else hb()}</a>' for i, (z, f, n) in enumerate(TABS))
+    return f'''<div class="band">{nav()}<div class="head"><div><span class="k">Actualités · 法国新闻</span><h1 style="font-size:50px">La France, en douceur.</h1><div class="zh">慢慢读懂法国：新闻、生活小事和一点法国人的日常。</div></div>
+<div class="r"><a class="qk2">{ic("bookmark",13)} 我的收藏 <b class="fr">12</b></a></div></div><div class="ftabs">{items}</div></div>'''
+
+brv2 = [('Paris : les patinoires d’hiver ouvrent leurs portes', '巴黎冬季溜冰场陆续开放', '17 déc.'), ('La galette des rois arrive déjà en boulangerie', '国王饼已经悄悄上架', '17 déc.'),
+        ('Vacances de Noël : les gares s’attendent à une forte affluence', '圣诞假期，火车站预计客流高峰', '16 déc.'), ('Météo : un froid sec attendu ce week-end', '周末将迎来干冷天气', '15 déc.'),
+        ('Lyon : les illuminations attirent les promeneurs', '里昂灯光吸引了散步的人们', '12 déc.')]
+bl2 = ''.join(f'<div class="b2"><span class="fr d">{d}</span><div><b class="fr-t">{f}</b><span class="zh-t">{z}</span></div></div>' for f, z, d in brv2)
+st2 = ''.join(f'<div class="h2c"><b class="fr-t">{f}</b><span class="zh-t">{z}</span><span class="cap2">1 分钟</span></div>' for f, z in stories)
+rc2 = [('Une journée dans un café de quartier', '街角咖啡馆的一天', '9 分钟', f'{AR} 5% 98%/240%', '从早上七点第一杯浓缩，到深夜最后一杯红酒。'),
+       ('Montmartre, loin des touristes', '远离游客的蒙马特', '8 分钟', f'{PA} 85% 25%/230%', '绕过人群，山坡另一边是葡萄园和安静的小巷。'),
+       ('Les jardins partagés de Paris', '巴黎的共享菜园', '7 分钟', f'{PA} 10% 85%/260%', '楼顶、铁路边、学校后院，巴黎人在城市缝隙里种菜。')]
+rcc = ''.join(f'<div class="r2">{frame(img, 170)}<span class="fmt">长文 · {m}</span><h4 class="fr-t">{f}</h4><span class="zh-t">{z}</span><p class="sub">{d}</p></div>' for f, z, m, img, d in rc2)
+au2 = ''.join(f'<div class="a2"><span class="pb">{ic("play",13)}</span><div><b class="fr-t">{a}</b><small class="zh-t">{b}</small></div><span class="cap2">{c}</span></div>' for a, b, c in [('Une rue, une histoire : la rue Mouffetard', '一条街，一段故事', '8 分钟'), ('Ce que disent les cloches de Notre-Dame', '圣母院的钟声', '6 分钟'), ('Le marché d’Aligre, un samedi matin', '阿里格尔集市的周六早晨', '5 分钟')])
+home2 = page('法国新闻 · 首页（改进版）', band2() + f'''
+<div class="wall">
+<div class="r1"><article class="card lead2">{hb('var(--navy)','thick')}{frame(PA + ' 40% 55%/cover', 420)}
+<div class="lt"><div style="display:flex;justify-content:space-between;align-items:center"><span class="fmt">长文 · Récit · 4 分钟</span>{SAMPLE}</div>
+<h2 class="fr-t">À Strasbourg, le marché de Noël ouvre ses chalets</h2><div class="zh-t" style="font-size:19px">斯特拉斯堡圣诞集市开张</div>
+<p class="fr-t chap">Plus de trois cents chalets s’installent au pied de la cathédrale, entre vin chaud et bredele. Le soir, la place sent la cannelle.</p>
+<p class="zh-t cz">三百多个木屋摊位在大教堂脚下摆开，傍晚的广场满是肉桂的香味。</p>
+<div class="ft"><a class="chipb on">开始阅读 {ic('arrow',12)}</a><a class="chipb">{ic('play',11)} 先听一遍{hb()}</a><span class="cap2" style="margin-left:auto">可切换中法对照</span></div></div></article>
+<aside class="side2"><div class="sh"><span class="lab" style="--lc:var(--blue)">Brèves · 短讯</span><span class="sub">一两分钟读完</span></div>{bl2}<a class="cap2 more">全部短讯 ›</a></aside></div>
+<section class="sec"><div class="sh"><span class="lab" style="--lc:var(--red)">Petites histoires · 生活小事</span><span class="sub">在法国生活的小事和小习惯</span><a class="cap2" style="margin-left:auto">全部 ›</a></div><div class="h2s">{st2}</div></section>
+<section class="sec r3"><div><div class="sh"><span class="lab" style="--lc:var(--orange)">Récits · 长文</span><span class="sub">慢慢读的故事和报道</span><a class="cap2" style="margin-left:auto">全部长文 ›</a></div><div class="r2s">{rcc}</div></div>
+<div><div class="sh"><span class="lab" style="--lc:var(--plum)">À écouter · 听一听</span><span class="sub">带中法对照文稿</span><a class="cap2" style="margin-left:auto">全部 ›</a></div><div class="aus2">{au2}</div></div></section>
+</div>{FOOT}''', KIT + '''
+.ftabs a i{color:inherit;opacity:.7}
+.qk2{display:inline-flex;align-items:center;gap:6px;font-family:var(--zh);font-size:14px;color:var(--navy)}.qk2 b{color:var(--orange);font-size:16px}
+.r1{display:grid;grid-template-columns:1fr 400px;gap:24px;align-items:stretch}
+.lead2{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;padding:22px}
+.lt{display:flex;flex-direction:column;padding:8px 8px 4px 0}.lt h2{font-size:36px;font-weight:400;line-height:1.2;margin:14px 0 6px}
+.chap{font-size:17.5px;line-height:1.75;margin-top:18px;color:var(--ink2)}.cz{font-size:14.5px;line-height:1.8;color:#8a8794;margin-top:6px}
+.lt .ft{margin-top:auto;display:flex;gap:10px;align-items:center}
+.side2{background:#fffdf8e6;border-radius:22px;padding:22px 24px;border:1.5px solid #d9d1c5;display:flex;flex-direction:column}
+.b2{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--rule)}.b2:last-of-type{border:0}
+.b2 .d{font-size:13px;color:var(--orange);width:52px;flex-shrink:0;padding-top:3px}.b2 b{display:block;font-weight:400;font-size:16px;line-height:1.35}.b2 .zh-t{font-size:13px}
+.side2 .more{margin-top:auto}
+.sec{margin-top:32px}.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.h2s{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.h2c{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border-radius:18px;background:#fffdf8e6;border:1.5px solid #d9d1c5;border-top:4px solid var(--red)}
+.h2c b{font-weight:400;font-size:17px;line-height:1.35}.h2c .zh-t{font-size:13.5px}.h2c .cap2{margin-top:6px}
+.r3{display:grid;grid-template-columns:1fr 400px;gap:24px;align-items:start}
+.r2s{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.r2{display:flex;flex-direction:column;gap:3px;background:#fffdf8e6;border-radius:20px;padding:12px 12px 16px;border:1.5px solid #d9d1c5}
+.r2 .fmt{margin:10px 4px 0}.r2 h4{font-weight:400;font-size:17.5px;line-height:1.3;margin:0 4px}.r2 .zh-t{margin:0 4px;font-size:13.5px}.r2 .sub{margin:6px 4px 0;line-height:1.7}
+.aus2{background:#fffdf8e6;border-radius:20px;padding:8px 20px;border:1.5px solid #d9d1c5}
+.a2{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px dashed var(--rule)}.a2:last-child{border:0}
+.a2 .pb{width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center;flex-shrink:0}
+.a2 b{display:block;font-weight:400;font-size:15px}.a2 small{font-size:12.5px}.a2 .cap2{margin-left:auto;white-space:nowrap}''')
+PAGES['a1b-news-home-v2'] = home2
