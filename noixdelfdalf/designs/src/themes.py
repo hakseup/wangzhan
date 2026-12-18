@@ -9,7 +9,7 @@ THEMES = [
     ('t1-peche', 'Pêche · 蜜桃', '#f2c6aa', '#2f7d52', '#282c44', '#dbeadf', '#c3dacb', '#fffdf8', '#282c44', '#e1653a', '#2f7d52', '#e7f0e9', '#282c44', '#f3b48f', '#7a4b2e', (68, 52)),
     ('t2-agrume', 'Agrume · 橙与柠檬', '#ec7a35', '#f4ec8f', '#3a1d10', '#fbf3c9', '#efe19a', '#fffdf3', '#3a1d10', '#a32e1d', '#a32e1d', '#fbeec0', '#3a1d10', '#f4ec8f', '#fff6da', (68, 52)),
     ('t3-ciel', 'Ciel · 天蓝与群青', '#9ccaee', '#2b3a9b', '#1f2759', '#eef2f7', '#d8e1ec', '#ffffff', '#1f2759', '#e8541e', '#2b3a9b', '#e3ecf8', '#2b3a9b', '#ffd24a', '#1f2759', (68, 30)),
-    ('t4-citron', 'Citron · 柠檬与覆盆子', '#f7e53b', '#d92f75', '#2a2440', '#f6f3ee', '#e7e1d7', '#ffffff', '#2a2440', '#d92f75', '#d92f75', '#fbe6ef', '#2a2440', '#f7e53b', '#2a2440', (68, 30)),
+    ('t4-citron', 'Citron · 柠檬与覆盆子', '#f3df7c', '#c8346f', '#2a2440', '#f7f4ec', '#e8e1d2', '#fffdf8', '#2a2440', '#c8346f', '#c8346f', '#f8e5ec', '#2a2440', '#f3df7c', '#2a2440', (68, 30)),
     ('t5-brique', 'Brique · 砖红与奶油', '#c7342c', '#f8eadb', '#fbefe2', '#f6ede1', '#e8d8c2', '#fffaf3', '#3a2421', '#c7342c', '#c7342c', '#f7e1dc', '#3a2421', '#f3c7a0', '#f8eadb', (68, 52)),
     ('t6-mosaique', 'Mosaïque · 马赛克与孔雀绿', '#1b8576', '#fde8c4', '#fff4e2', '#e5a452', '#cf8a35', '#fffaf1', '#2a221c', '#1b8576', '#1b8576', '#dff0ec', '#2a221c', '#f2b65e', '#fde8c4', (22, 30)),
     ('t7-nuit', 'Nuit · 夜场炭灰与橘', '#2a2826', '#f09a5b', '#efe8de', '#3a3734', '#46423e', '#f6f1e8', '#f6f1e8', '#f09a5b', '#c9622d', '#fbe6d6', '#f09a5b', '#2a2826', '#f6d6b8', (68, 52)),
