@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>法国新闻 · 首页（改进版）</title><link rel="stylesheet" href="final.css"><style>
+body.tall{height:auto;overflow:visible}
+.band{background:var(--peach);padding-bottom:26px}
+.band .nav{background:transparent}
+.band .head{display:flex;align-items:flex-end;padding:14px 64px 0}
+.band .k{font-family:var(--fr);font-weight:700;font-size:20px;color:var(--orange)}
+.band h1{font-family:var(--fr);font-weight:700;font-size:54px;line-height:1.1;color:var(--green);transform:rotate(-1.2deg);transform-origin:left bottom;margin:2px 0 4px}
+.band .zh{font-family:var(--zh);font-size:19px;color:var(--navy)}
+.band .r{margin-left:auto;text-align:right}
+.band .r .d{font-family:var(--fr);font-weight:700;font-size:28px;color:var(--orange)}
+.band .r small{display:block;font-family:var(--zh);font-size:14px;color:var(--navy);margin-top:2px}
+.wall{background:linear-gradient(var(--mint-line) 1.5px,transparent 1.5px) 0 0/68px 52px,linear-gradient(90deg,var(--mint-line) 1.5px,transparent 1.5px) 0 0/68px 52px,var(--mint);padding:26px 64px 40px}
+.card{position:relative;border-radius:22px;background:var(--paper);padding:26px 30px}
+.lab{font-family:var(--fr);font-weight:700;font-size:18px;color:var(--lc,var(--blue))}
+.h2{font-family:var(--zh);font-size:25px;font-weight:700;margin:2px 0 4px}
+.sub{font-size:13px;color:var(--soft)}
+.frm{position:relative;border-radius:12px;padding:6px}
+.frm .img{position:absolute;inset:6px;border-radius:8px;background:var(--img)}
+.chipb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 14px;border-radius:30px;font-family:var(--zh);font-size:13px;position:relative;white-space:nowrap}
+.chipb.on{background:var(--navy);color:var(--cream)}
+.mode{display:inline-flex;gap:4px;padding:4px;border-radius:30px;position:relative;background:var(--paper)}
+.mode a{font-family:var(--zh);font-size:13px;padding:5px 14px;border-radius:30px;color:var(--soft)}
+.mode a.on{background:var(--navy);color:var(--cream)}
+.tag{font-family:var(--zh);font-size:11px;color:var(--soft);border:1.5px dashed #d8b9a6;border-radius:20px;padding:2px 9px}
+.fr-t{font-family:var(--serif)}
+.zh-t{font-family:var(--zh);color:var(--ink2)}
+.meta{display:flex;gap:14px;align-items:center;font-size:12px;color:var(--soft)}
+.meta span{display:flex;gap:5px;align-items:center}
+.ul{border-bottom:2.5px solid var(--orange);padding-bottom:1px}
+
+body.tall{height:auto;overflow:visible}
+.band{background:var(--peach);padding-bottom:26px}
+.band .nav{background:transparent}
+.band .head{display:flex;align-items:flex-end;padding:14px 64px 0}
+.band .k{font-family:var(--fr);font-weight:700;font-size:20px;color:var(--orange)}
+.band h1{font-family:var(--fr);font-weight:700;font-size:54px;line-height:1.1;color:var(--green);transform:rotate(-1.2deg);transform-origin:left bottom;margin:2px 0 4px}
+.band .zh{font-family:var(--zh);font-size:19px;color:var(--navy)}
+.band .r{margin-left:auto;text-align:right}
+.band .r .d{font-family:var(--fr);font-weight:700;font-size:28px;color:var(--orange)}
+.band .r small{display:block;font-family:var(--zh);font-size:14px;color:var(--navy);margin-top:2px}
+.wall{background:linear-gradient(var(--mint-line) 1.5px,transparent 1.5px) 0 0/68px 52px,linear-gradient(90deg,var(--mint-line) 1.5px,transparent 1.5px) 0 0/68px 52px,var(--mint);padding:26px 64px 40px}
+.card{position:relative;border-radius:22px;background:var(--paper);padding:26px 30px}
+.lab{font-family:var(--fr);font-weight:700;font-size:18px;color:var(--lc,var(--blue))}
+.h2{font-family:var(--zh);font-size:25px;font-weight:700;margin:2px 0 4px}
+.sub{font-size:13px;color:var(--soft)}
+.frm{position:relative;border-radius:12px;padding:6px}
+.frm .img{position:absolute;inset:6px;border-radius:8px;background:var(--img)}
+.chipb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 14px;border-radius:30px;font-family:var(--zh);font-size:13px;position:relative;white-space:nowrap}
+.chipb.on{background:var(--navy);color:var(--cream)}
+.mode{display:inline-flex;gap:4px;padding:4px;border-radius:30px;position:relative;background:var(--paper)}
+.mode a{font-family:var(--zh);font-size:13px;padding:5px 14px;border-radius:30px;color:var(--soft)}
+.mode a.on{background:var(--navy);color:var(--cream)}
+.tag{font-family:var(--zh);font-size:11px;color:var(--soft);border:1.5px dashed #d8b9a6;border-radius:20px;padding:2px 9px}
+.fr-t{font-family:var(--serif)}
+.zh-t{font-family:var(--zh);color:var(--ink2)}
+.meta{display:flex;gap:14px;align-items:center;font-size:12px;color:var(--soft)}
+.meta span{display:flex;gap:5px;align-items:center}
+.ul{border-bottom:2.5px solid var(--orange);padding-bottom:1px}
+
+.cap2{font-family:var(--zh);font-size:12px;color:var(--soft)}
+.fmt{font-family:var(--fr);font-weight:700;font-size:15px;color:var(--orange)}
+.bi{display:inline-flex;align-items:center;gap:4px;font-family:var(--zh);font-size:11.5px;color:var(--soft)}
+
+.band .head{align-items:flex-end}
+.ftabs{display:flex;gap:6px;padding:16px 64px 0}
+.ftabs a{display:flex;align-items:baseline;gap:6px;height:36px;padding:0 16px;border-radius:30px;font-family:var(--zh);font-size:14px;color:var(--ink2);position:relative;align-items:center}
+.ftabs a i{font-style:normal;font-family:var(--fr);font-weight:700;font-size:13px;color:var(--soft)}
+.ftabs a b{font-family:var(--fr);font-weight:700;font-size:12px;color:var(--orange)}
+.ftabs a.on{background:var(--navy);color:var(--cream)}.ftabs a.on i{color:#cfd0dc}.ftabs a.on b{color:#f3b48f}
+.ftabs .rt{margin-left:auto;display:flex;gap:10px;align-items:center}
+.qk{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:30px;position:relative;font-family:var(--zh);font-size:13px;background:var(--paper)}
+.sb2{display:flex;align-items:center;gap:8px;height:36px;width:250px;padding:0 14px;border-radius:30px;position:relative;font-size:12.5px;color:var(--soft);background:var(--paper)}
+.sec{margin-top:30px}.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.fold{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:26px}
+.fold .fr{font-size:18px;color:var(--green)}.fold .zh-t{font-size:15px;color:var(--navy)}
+.pa{margin-bottom:20px}.pa .f{font-size:19px;line-height:1.8}.pa .z{font-size:15px;line-height:1.85;margin-top:3px;color:#8a8794}
+.x{border-bottom:1.5px dashed #d79a7c}
+.bar2{display:flex;align-items:center;gap:18px;padding-bottom:14px;margin-bottom:20px;border-bottom:1px dashed var(--rule)}
+.bar2 .tl{display:flex;gap:5px;align-items:center;font-family:var(--zh);font-size:13px;color:var(--ink2)}
+.nav2{display:flex;justify-content:space-between;margin-top:22px;gap:18px}
+.nv{flex:1;padding:14px 18px;border-radius:16px;background:var(--cream)}.nv small{font-family:var(--zh);font-size:12px;color:var(--soft)}.nv b{display:block;font-weight:400;font-family:var(--serif);font-size:16px;margin-top:2px}
+.nv.r{text-align:right}
+.pg{display:flex;justify-content:center;gap:8px;margin-top:26px}
+.pg a{min-width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--fr);font-weight:700;font-size:15px;color:var(--ink2);position:relative;background:var(--paper)}
+.pg a.on{background:var(--navy);color:var(--cream)}
+.foot{margin-top:0;padding:26px 64px;background:#3a2c37;color:#e6d8e0;display:flex;align-items:center;gap:40px}
+.foot .fr{color:#f3cf86;font-size:20px}.foot nav{display:flex;gap:26px;font-family:var(--zh);font-size:13px}.foot small{margin-left:auto;font-size:12px;color:#bfa9b8}
+
+.ftabs a i{color:inherit;opacity:.7}
+.qk2{display:inline-flex;align-items:center;gap:6px;font-family:var(--zh);font-size:14px;color:var(--navy)}.qk2 b{color:var(--orange);font-size:16px}
+.r1{display:grid;grid-template-columns:1fr 400px;gap:24px;align-items:stretch}
+.lead2{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;padding:22px}
+.lt{display:flex;flex-direction:column;padding:8px 8px 4px 0}.lt h2{font-size:36px;font-weight:400;line-height:1.2;margin:14px 0 6px}
+.chap{font-size:17.5px;line-height:1.75;margin-top:18px;color:var(--ink2)}.cz{font-size:14.5px;line-height:1.8;color:#8a8794;margin-top:6px}
+.lt .ft{margin-top:auto;display:flex;gap:10px;align-items:center}
+.side2{background:#fffdf8e6;border-radius:22px;padding:22px 24px;border:1.5px solid #d9d1c5;display:flex;flex-direction:column}
+.b2{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--rule)}.b2:last-of-type{border:0}
+.b2 .d{font-size:13px;color:var(--orange);width:52px;flex-shrink:0;padding-top:3px}.b2 b{display:block;font-weight:400;font-size:16px;line-height:1.35}.b2 .zh-t{font-size:13px}
+.side2 .more{margin-top:auto}
+.sec{margin-top:32px}.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.h2s{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.h2c{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border-radius:18px;background:#fffdf8e6;border:1.5px solid #d9d1c5;border-top:4px solid var(--red)}
+.h2c b{font-weight:400;font-size:17px;line-height:1.35}.h2c .zh-t{font-size:13.5px}.h2c .cap2{margin-top:6px}
+.r3{display:grid;grid-template-columns:1fr 400px;gap:24px;align-items:start}
+.r2s{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.r2{display:flex;flex-direction:column;gap:3px;background:#fffdf8e6;border-radius:20px;padding:12px 12px 16px;border:1.5px solid #d9d1c5}
+.r2 .fmt{margin:10px 4px 0}.r2 h4{font-weight:400;font-size:17.5px;line-height:1.3;margin:0 4px}.r2 .zh-t{margin:0 4px;font-size:13.5px}.r2 .sub{margin:6px 4px 0;line-height:1.7}
+.aus2{background:#fffdf8e6;border-radius:20px;padding:8px 20px;border:1.5px solid #d9d1c5}
+.a2{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px dashed var(--rule)}.a2:last-child{border:0}
+.a2 .pb{width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center;flex-shrink:0}
+.a2 b{display:block;font-weight:400;font-size:15px}.a2 small{font-size:12.5px}.a2 .cap2{margin-left:auto;white-space:nowrap}</style></head>
+<body class="tall"><svg width="0" height="0" style="position:absolute"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="1" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
+<filter id="wob2"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="1" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<div class="band"><header class="nav"><a class="brand"><img src="../assets/hutao-logo.png" alt=""><span><b>胡桃法语</b><small>Maison Noix</small></span></a>
+<nav class="links"><a class="">首页<i>Accueil</i></a><a class="">系统学习<i>Apprendre</i></a><a class="on">法国新闻<i>Actualités</i></a><a class="">题库练习<i>S’exercer</i></a><a class="">找老师<i>Professeurs</i></a></nav><span class="search"><svg class="i" style="width:14px;height:14px;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>搜索新闻、词汇、表达<i class="hb "></i></span><span class="me">M<i class="hb "></i></span></header><div class="head"><div><span class="k">Actualités · 法国新闻</span><h1 style="font-size:50px">La France, en douceur.</h1><div class="zh">慢慢读懂法国：新闻、生活小事和一点法国人的日常。</div></div>
+<div class="r"><a class="qk2"><svg class="i" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> 我的收藏 <b class="fr">12</b></a></div></div><div class="ftabs"><a class="on">全部</a><a class="">长文 <i>Récits</i><i class="hb "></i></a><a class="">短讯 <i>Brèves</i><i class="hb "></i></a><a class="">生活小事 <i>Petites histoires</i><i class="hb "></i></a><a class="">音频 <i>À écouter</i><i class="hb "></i></a></div></div>
+<div class="wall">
+<div class="r1"><article class="card lead2"><i class="hb thick" style="--bc:var(--navy)"></i><div class="frm" style="--img:url(../assets/paris-haze.png) 40% 55%/cover;height:420px"><div class="img"></div><i class="hb thick" style="--bc:var(--orange)"></i></div>
+<div class="lt"><div style="display:flex;justify-content:space-between;align-items:center"><span class="fmt">长文 · Récit · 4 分钟</span><span class="tag">示例内容</span></div>
+<h2 class="fr-t">À Strasbourg, le marché de Noël ouvre ses chalets</h2><div class="zh-t" style="font-size:19px">斯特拉斯堡圣诞集市开张</div>
+<p class="fr-t chap">Plus de trois cents chalets s’installent au pied de la cathédrale, entre vin chaud et bredele. Le soir, la place sent la cannelle.</p>
+<p class="zh-t cz">三百多个木屋摊位在大教堂脚下摆开，傍晚的广场满是肉桂的香味。</p>
+<div class="ft"><a class="chipb on">开始阅读 <svg class="i" style="width:12px;height:12px;" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a class="chipb"><svg class="i" style="width:11px;height:11px;" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg> 先听一遍<i class="hb "></i></a><span class="cap2" style="margin-left:auto">可切换中法对照</span></div></div></article>
+<aside class="side2"><div class="sh"><span class="lab" style="--lc:var(--blue)">Brèves · 短讯</span><span class="sub">一两分钟读完</span></div><div class="b2"><span class="fr d">17 déc.</span><div><b class="fr-t">Paris : les patinoires d’hiver ouvrent leurs portes</b><span class="zh-t">巴黎冬季溜冰场陆续开放</span></div></div><div class="b2"><span class="fr d">17 déc.</span><div><b class="fr-t">La galette des rois arrive déjà en boulangerie</b><span class="zh-t">国王饼已经悄悄上架</span></div></div><div class="b2"><span class="fr d">16 déc.</span><div><b class="fr-t">Vacances de Noël : les gares s’attendent à une forte affluence</b><span class="zh-t">圣诞假期，火车站预计客流高峰</span></div></div><div class="b2"><span class="fr d">15 déc.</span><div><b class="fr-t">Météo : un froid sec attendu ce week-end</b><span class="zh-t">周末将迎来干冷天气</span></div></div><div class="b2"><span class="fr d">12 déc.</span><div><b class="fr-t">Lyon : les illuminations attirent les promeneurs</b><span class="zh-t">里昂灯光吸引了散步的人们</span></div></div><a class="cap2 more">全部短讯 ›</a></aside></div>
+<section class="sec"><div class="sh"><span class="lab" style="--lc:var(--red)">Petites histoires · 生活小事</span><span class="sub">在法国生活的小事和小习惯</span><a class="cap2" style="margin-left:auto">全部 ›</a></div><div class="h2s"><div class="h2c"><b class="fr-t">La bise : combien, et où ?</b><span class="zh-t">贴面礼：亲几下？各地不一样</span><span class="cap2">1 分钟</span></div><div class="h2c"><b class="fr-t">On ne dit pas « bon appétit » partout</b><span class="zh-t">“祝你胃口好”不是哪里都能说</span><span class="cap2">1 分钟</span></div><div class="h2c"><b class="fr-t">Le dimanche, presque tout est fermé</b><span class="zh-t">周日，几乎所有店都关门</span><span class="cap2">1 分钟</span></div><div class="h2c"><b class="fr-t">Pourquoi le café est moins cher au comptoir</b><span class="zh-t">为什么在吧台喝咖啡更便宜</span><span class="cap2">1 分钟</span></div></div></section>
+<section class="sec r3"><div><div class="sh"><span class="lab" style="--lc:var(--orange)">Récits · 长文</span><span class="sub">慢慢读的故事和报道</span><a class="cap2" style="margin-left:auto">全部长文 ›</a></div><div class="r2s"><div class="r2"><div class="frm" style="--img:url(../assets/arc-haze.png) 5% 98%/240%;height:170px"><div class="img"></div><i class="hb thick" style="--bc:var(--orange)"></i></div><span class="fmt">长文 · 9 分钟</span><h4 class="fr-t">Une journée dans un café de quartier</h4><span class="zh-t">街角咖啡馆的一天</span><p class="sub">从早上七点第一杯浓缩，到深夜最后一杯红酒。</p></div><div class="r2"><div class="frm" style="--img:url(../assets/paris-haze.png) 85% 25%/230%;height:170px"><div class="img"></div><i class="hb thick" style="--bc:var(--orange)"></i></div><span class="fmt">长文 · 8 分钟</span><h4 class="fr-t">Montmartre, loin des touristes</h4><span class="zh-t">远离游客的蒙马特</span><p class="sub">绕过人群，山坡另一边是葡萄园和安静的小巷。</p></div><div class="r2"><div class="frm" style="--img:url(../assets/paris-haze.png) 10% 85%/260%;height:170px"><div class="img"></div><i class="hb thick" style="--bc:var(--orange)"></i></div><span class="fmt">长文 · 7 分钟</span><h4 class="fr-t">Les jardins partagés de Paris</h4><span class="zh-t">巴黎的共享菜园</span><p class="sub">楼顶、铁路边、学校后院，巴黎人在城市缝隙里种菜。</p></div></div></div>
+<div><div class="sh"><span class="lab" style="--lc:var(--plum)">À écouter · 听一听</span><span class="sub">带中法对照文稿</span><a class="cap2" style="margin-left:auto">全部 ›</a></div><div class="aus2"><div class="a2"><span class="pb"><svg class="i" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span><div><b class="fr-t">Une rue, une histoire : la rue Mouffetard</b><small class="zh-t">一条街，一段故事</small></div><span class="cap2">8 分钟</span></div><div class="a2"><span class="pb"><svg class="i" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span><div><b class="fr-t">Ce que disent les cloches de Notre-Dame</b><small class="zh-t">圣母院的钟声</small></div><span class="cap2">6 分钟</span></div><div class="a2"><span class="pb"><svg class="i" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span><div><b class="fr-t">Le marché d’Aligre, un samedi matin</b><small class="zh-t">阿里格尔集市的周六早晨</small></div><span class="cap2">5 分钟</span></div></div></div></section>
+</div><div class="foot"><span class="fr">Maison Noix</span><nav><span>关于我们</span><span>投稿与纠错</span><span>新闻来源说明</span><span>联系我们</span></nav><small>文章为编辑整理的中法对照读物，图片与内容版权归原作者</small></div>
+<style>
+.wall{background:#fbf6ee!important}
+.lead2{background:#fffdf8}
+.side2{background:#d9e6f1!important;border:0!important}
+.h2c{background:#f6dcd6!important;border:0!important}
+.r2{background:#f6e7b9!important;border:0!important}
+.aus2{background:#e9def0!important;border:0!important}
+.b2,.a2{border-color:#00000018!important}
+</style></body></html>

@@ -363,3 +363,32 @@ home2 = page('法国新闻 · 首页（改进版）', band2() + f'''
 .a2 .pb{width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--cream);display:grid;place-items:center;flex-shrink:0}
 .a2 b{display:block;font-weight:400;font-size:15px}.a2 small{font-size:12.5px}.a2 .cap2{margin-left:auto;white-space:nowrap}''')
 PAGES['a1b-news-home-v2'] = home2
+
+# ====================================================================== 1c · 改进版的三种线条与配色
+_V = {
+ 'a1c-news-home-quiet': '''<style>
+.wall{background:#fbf8f2!important}
+.lead2>.hb{display:none}.lead2{border:1px solid #e3dccf}
+.frm>.hb.thick{border-width:1.5px!important;filter:none!important}
+.side2,.h2c,.r2,.aus2{background:#fff!important;border:1px solid #e9e2d6!important}
+.h2c{border-top:1px solid #e9e2d6!important}
+.chipb .hb{filter:none!important;border-width:1px!important}
+</style>''',
+ 'a1c-news-home-soft': '''<style>
+.wall{background:linear-gradient(#e3eee8 1px,transparent 1px) 0 0/68px 52px,linear-gradient(90deg,#e3eee8 1px,transparent 1px) 0 0/68px 52px,#eaf3ee!important}
+.lead2{box-shadow:0 14px 34px #2f4a3d14}
+.side2,.h2c,.r2,.aus2{background:#fffdf8!important;border:0!important;box-shadow:0 6px 20px #2f4a3d12}
+.h2c{border-top:0!important}
+</style>''',
+ 'a1c-news-home-affiche': '''<style>
+.wall{background:#fbf6ee!important}
+.lead2{background:#fffdf8}
+.side2{background:#d9e6f1!important;border:0!important}
+.h2c{background:#f6dcd6!important;border:0!important}
+.r2{background:#f6e7b9!important;border:0!important}
+.aus2{background:#e9def0!important;border:0!important}
+.b2,.a2{border-color:#00000018!important}
+</style>''',
+}
+for _k, _css in _V.items():
+    PAGES[_k] = home2.replace('</body>', _css + '</body>')
