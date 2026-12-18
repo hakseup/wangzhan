@@ -392,3 +392,11 @@ _V = {
 }
 for _k, _css in _V.items():
     PAGES[_k] = home2.replace('</body>', _css + '</body>')
+
+# ====================================================================== 1d · 定稿候选：柔和版 + 淡格纹 + 右侧搜索与收藏
+_rt = f'<div class="rt"><span class="sb2">{ic("search",13)}搜索文章、地名、词语{hb()}</span><span class="qk">{ic("bookmark",13)} 收藏 <b class="fr num">12</b>{hb()}</span></div>'
+_h = home2.replace('<div class="r"><a class="qk2">' + ic("bookmark", 13) + ' 我的收藏 <b class="fr">12</b></a></div>', '<div class="r"></div>', 1)
+assert _h != home2
+_h = _h.replace('</a></div></div>\n<div class="wall">', '</a>' + _rt + '</div></div>\n<div class="wall">', 1)
+assert 'class="rt"' in _h
+PAGES['a1d-news-home-final'] = _h.replace('</body>', _V['a1c-news-home-soft'].replace('#e3eee8 1px', '#d3e6dc 1.2px').replace('#e3eee8 1px', '#d3e6dc 1.2px') + '</body>')
