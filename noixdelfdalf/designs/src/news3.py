@@ -268,3 +268,44 @@ audio = page('法国新闻 · 音频播放', band('Actualités › À écouter �
 
 PAGES = {'a1-news-home': home, 'a2-news-recits': recits_list, 'a3-news-article': article, 'a4-news-breves': breves_list, 'a5-news-breve': breve,
          'a6-news-histoires': histoires, 'a7-news-histoire': histoire, 'a8-news-ecouter': ecouter, 'a9-news-audio': audio}
+
+# ====================================================================== 3b · 长文文章页（加宽：左原文，右「顺便学点法语」）
+import news2 as _n2
+_mr = ''.join(f'<div class="mo"><span class="fmt">{t}</span><b class="fr-t">{f}</b><span class="zh-t">{z}</span></div>' for t, f, z in
+              [('长文', 'Pourquoi les Français aiment tant les marchés', '法国人为什么这么爱逛集市'), ('生活小事', 'La bise : combien, et où ?', '贴面礼：亲几下？'), ('短讯', 'La galette des rois arrive déjà en boulangerie', '国王饼已经悄悄上架')])
+_el = ''.join(f'<div class="e"><b class="fr-t">{a}</b><span class="zh-t">{b}</span><span class="pl2">{ic("volume",12)}</span></div>' for a, b in _n2.exps)
+article_wide = page('法国新闻 · 文章', band('Actualités › Récits', '', '', 0, '', 0, tabs=False).replace('<h1 style="font-size:0px"></h1><div class="zh"></div>', '') + f'''
+<div class="wall"><div class="gw">
+<article class="card ar">{hb()}
+<div class="bar2"><span class="mode"><a>法文</a><a class="on">中法对照</a>{hb()}</span><span class="tl">{ic('play',12)} 听朗读</span><span class="tl">{ic('type',13)} 字号</span><span class="tl">{ic('bookmark',13)} 收藏</span><span style="margin-left:auto">{SAMPLE}</span></div>
+<span class="fmt">长文 · Récit · 4 分钟</span>
+<h1 class="fr-t">À Strasbourg, le marché de Noël ouvre ses chalets</h1><div class="zh-t" style="font-size:20px;margin:6px 0 20px">斯特拉斯堡圣诞集市开张</div>
+{frame(PA + ' 40% 60%/cover', 360)}<div class="cap2" style="margin:8px 4px 0">图：塞纳河畔的冬日早晨（示意图片）</div>
+<div class="body">{_n2.pp}</div>
+<div class="pop">{hb(None,'thick')}<b class="fr">fait à la main</b><div class="zh-t" style="color:var(--navy)">手工制作的</div><span class="cap2">{ic('volume',12)} 发音 · ＋ 生词本</span></div>
+<p class="cap2" style="margin-top:4px">2026 年 12 月 · 编辑整理（示例）</p>
+<div class="nx"><span class="lab" style="--lc:var(--navy)">À lire ensuite · 接着读</span><div class="mos">{_mr}</div></div>
+</article>
+<aside class="card lrn">{hb()}
+<div class="lh"><div><span class="fr" style="color:var(--green);font-size:19px">Pour aller plus loin</span><div class="zh-t" style="color:var(--navy);font-size:15px">顺便学点法语</div></div><span class="cap2">收起 ›</span></div>
+<p class="cap2" style="margin:2px 0 4px;line-height:1.7">不想学也没关系，收起后这一栏会变成右边一个小书签。</p>
+<div class="blk"><h5 class="zh-t">本文表达 · 6</h5>{_el}<a class="cap2" style="display:inline-block;margin-top:8px">＋ 全部加入生词本</a></div>
+<div class="blk"><h5 class="zh-t">小知识</h5><p class="zh-t" style="font-size:14px;line-height:1.85;color:var(--navy)"><b class="fr-t">bredele</b> 是阿尔萨斯方言里的圣诞小饼干，很多家庭每年 12 月要烤好几种，装在铁盒里送给邻居。</p></div>
+<div class="blk"><h5 class="zh-t">读后一问</h5><p class="fr-t" style="font-size:15px;margin-bottom:8px">Quand faut-il venir pour éviter la foule ?</p>
+<div class="op">A. Le samedi soir</div><div class="op on">B. Tôt le matin, en semaine {ic('check',12)}</div><div class="op">C. La veille de Noël</div></div>
+</aside></div></div>{FOOT}''', KIT + '''
+.gw{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+.ar{position:relative;padding:32px 56px 36px}
+.ar h1{font-size:42px;font-weight:400;line-height:1.18;margin-top:8px}
+.body{margin-top:24px}.body .pa .f{font-size:20px}
+.pop{position:absolute;left:150px;top:884px;width:250px;background:var(--paper);border-radius:14px;padding:12px 16px;box-shadow:0 12px 26px #28264414;z-index:3}
+.pop b{display:block;font-size:22px;color:var(--navy)}
+.nx{margin-top:26px;padding-top:20px;border-top:1px solid var(--rule)}.mos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+.mo{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:16px;background:var(--cream)}.mo b{font-weight:400;font-size:16px;line-height:1.35}.mo .zh-t{font-size:13px}
+.lrn{padding:24px 26px;position:sticky;top:20px}
+.lh{display:flex;justify-content:space-between;align-items:flex-start}
+.blk{padding:16px 0;border-top:1px dashed var(--rule);margin-top:10px}
+.blk h5{font-size:13px;font-weight:400;color:var(--soft);margin-bottom:6px}
+.e{display:grid;grid-template-columns:1fr auto 18px;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px dotted var(--rule)}.e b{font-weight:400;font-size:15px}.e span{font-size:13px}.e .pl2{color:var(--faint)}
+.op{font-family:var(--serif);font-size:14px;padding:7px 10px;border-radius:10px;color:var(--ink2);display:flex;gap:6px;align-items:center}.op.on{background:#eef4ef;color:var(--green)}''')
+PAGES['a3-news-article'] = article_wide
