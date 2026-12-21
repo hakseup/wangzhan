@@ -27,6 +27,22 @@ HERO=f'''<svg viewBox="0 0 900 380" class="hero-art" role="img" aria-label="插�
 <rect width="900" height="380" fill="none" stroke="#262a3d" stroke-width="0"/>
 </svg>'''
 
+# ---------- 实拍图 / 视频 ----------
+import json
+MEDIA=json.load(open(os.path.join(S,'media.json'))) if os.path.exists(os.path.join(S,'media.json')) else {}
+CAM='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="4"/></svg>'
+def img(k,h):
+    m=MEDIA.get(k,{})
+    if m.get('file'): return f'<img src="file://{S}/media/{m["file"]}" style="height:{h}px;object-position:{m.get("pos","center")}" alt="">'
+    return f'<div class="ph" style="height:{h}px">{CAM}<span>实拍图位置</span></div>'
+def PHOTO(k,cap,h=420,tag=None):
+    m=MEDIA.get(k,{})
+    t=f'<span class="ptag">{tag or m.get("tag")}</span>' if (tag or m.get('tag')) else ''
+    return f'<figure class="photo">{img(k,h)}{t}<span class="credit">{m.get("credit","摄影：— · 来源：—")}</span><figcaption>{cap}</figcaption></figure>'
+def VIDEO(k,title,src,dur,h=300):
+    return f'''<figure class="video"><div class="vbox">{img(k,h)}<span class="play"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>{f'<span class="dur">{dur}</span>' if dur else ''}<span class="vsrc">{src}</span></div>
+<figcaption><b>视频 · {title}</b><span>来源：{src} · 点击后在本页播放，可开法语字幕；频道名待核实</span></figcaption></figure>'''
+
 # ---------- 议会示意 ----------
 import math,random
 random.seed(4)
@@ -112,7 +128,7 @@ nav{{display:flex;gap:26px;margin-left:16px;flex:1}}nav a{{font-family:'LXGW Wen
 .hero .sub{{font-family:'LXGW WenKai';font-size:19px;letter-spacing:.05em;margin-top:6px}}
 .meta{{font-family:'LXGW WenKai';font-size:16px;letter-spacing:.05em;text-align:right}}
 .grid{{background-color:var(--mint);background-image:linear-gradient(var(--mint-line) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--mint-line) 1.5px,transparent 1.5px);background-size:68px 52px;padding:24px 0 40px}}
-.cols{{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:26px;align-items:start}}
+.cols{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,980px) minmax(0,1fr);gap:0 26px;align-items:start}}.cols>article{{grid-column:2}}
 .card{{background:var(--paper);border:2.5px solid var(--ink);border-radius:26px 30px 26px 23px;padding:28px 34px}}
 .side .card{{border:0;border-radius:22px;box-shadow:0 6px 20px #2f4a3d14;padding:22px 24px}}
 .tools{{display:flex;gap:10px;margin-bottom:18px}}.tools span{{border:2px solid var(--ink);border-radius:999px;padding:5px 15px;font-size:14px;font-weight:700}}.tools .dark{{background:var(--ink);color:#fff}}.tools .sp{{flex:1;border:0}}
@@ -156,7 +172,44 @@ mark{{background:#fde3b8;border-radius:4px;padding:0 3px}}
 .hemi{{margin:0 0 8px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:center;background:#fbf8f2;border-radius:18px;padding:16px 22px}}.hemi svg{{width:100%}}.hemi figcaption{{font-family:'LXGW WenKai';font-size:14.5px;line-height:1.75;color:var(--soft)}}.hemi figcaption b{{display:block;color:var(--ink);font-size:16px}}
 .quote{{border-left:4px solid var(--orange);padding:4px 0 4px 18px;margin:6px 0 18px}}.quote .fr{{font-size:20px;font-weight:600;color:#4b2f4e}}
 .end{{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:18px;border-top:2px dashed #e3ddd1;font-family:'LXGW WenKai';font-size:14px;color:var(--muted)}}
-.side{{display:grid;gap:22px;position:sticky;top:0}}
+
+.rail{{grid-column:3;justify-self:start;position:sticky;top:20px;display:grid;gap:8px;justify-items:center;background:var(--paper);border-radius:22px;padding:14px 8px;box-shadow:0 6px 20px #2f4a3d1c;width:84px}}
+.rail-h{{font-size:15px;color:var(--muted)}}
+.rb{{all:unset;cursor:pointer;display:grid;justify-items:center;gap:4px;width:68px;padding:10px 0 8px;border-radius:16px;color:var(--soft);position:relative}}
+.rb span{{font-family:'LXGW WenKai';font-size:13px;line-height:1.2;text-align:center}}
+.rb b{{position:absolute;top:4px;right:6px;min-width:18px;height:18px;border-radius:9px;background:var(--orange);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 4px}}
+.rb:hover{{background:#f6efe3}}.rb.on{{background:var(--ink);color:#fff}}.rb.on b{{background:#f7c08f;color:var(--ink)}}
+.rail-tip{{font-family:'LXGW WenKai';font-size:11.5px;color:var(--muted);text-align:center;line-height:1.4;border-top:1.5px dashed #e3ddd1;padding-top:8px}}
+.drawer{{position:fixed;top:0;right:0;bottom:0;width:400px;background:var(--paper);border-left:2.5px solid var(--ink);box-shadow:-20px 0 50px #262a3d2e;z-index:30;padding:20px 26px;overflow:auto;transform:translateX(105%);transition:transform .25s}}
+body.dr-open .drawer{{transform:none}}body.dr-open .rail{{visibility:hidden}}
+.dr-head{{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px}}
+.dr-tabs{{display:flex;gap:4px;background:#f3eee4;border-radius:999px;padding:4px}}.dr-tabs button{{all:unset;cursor:pointer;font-family:'LXGW WenKai';font-size:14px;padding:5px 11px;border-radius:999px}}.dr-tabs button.on{{background:var(--ink);color:#fff}}
+.dr-x{{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:14px}}
+.drawer section{{display:none}}.drawer section.on{{display:block}}
+.dr-note{{font-family:'LXGW WenKai';font-size:13px;color:var(--muted);margin:2px 0 6px}}
+.drawer .voc li{{display:flex;justify-content:space-between;align-items:center}}.spk{{font-size:14px;opacity:.6}}
+.dr-btn{{all:unset;cursor:pointer;display:block;text-align:center;margin-top:14px;border:2px solid var(--ink);border-radius:999px;padding:8px;font-weight:700;font-size:14px}}
+.tipc{{background:#f6f9fd;border-radius:14px;padding:12px 14px;margin-top:10px}}.tipc b{{font-family:'LXGW WenKai';font-size:15.5px}}.tipc p{{font-family:'LXGW WenKai';font-size:14px;line-height:1.75;color:var(--soft);margin-top:4px}}
+.w,.w-on{{border-bottom:2px dotted var(--orange);cursor:pointer;position:relative}}.w-on{{background:#fde3b8;border-radius:4px 4px 0 0}}
+.tipdot{{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:800;vertical-align:super;margin-left:2px;cursor:pointer;position:relative}}
+.pop{{position:absolute;z-index:20;width:330px;color:var(--ink);font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px #262a3d33;font-family:Nunito,'LXGW WenKai';text-align:left;line-height:1.5;white-space:normal}}
+.pop.r::before{{left:auto;right:18px}}.video .ph svg,.video .ph span{{display:none}}.pop::before{{content:'';position:absolute;top:-9px;left:28px;width:14px;height:14px;background:var(--paper);border-left:2.5px solid var(--ink);border-top:2.5px solid var(--ink);transform:rotate(45deg)}}
+.pop .pk{{font-family:Journal;font-size:15px;color:var(--orange)}}.pop .pk.b{{color:var(--blue)}}.pop h4{{margin:2px 0;font-size:18px}}.pop .pz{{font-family:'LXGW WenKai';font-size:14.5px;color:var(--soft)}}
+.pop .pe{{font-size:14px;font-style:normal;margin-top:6px;padding-top:6px;border-top:1.5px dashed #e3ddd1}}.pop .pa{{display:flex;gap:8px;margin-top:10px}}.pop .pa span{{border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}}.pop .pa span.pri{{background:var(--orange);border-color:var(--orange);color:#fff}}
+.ask{{margin-top:26px;border:2px dashed #cfc8ba;border-radius:16px;padding:14px 18px}}.ask summary{{list-style:none;cursor:pointer;font-family:'LXGW WenKai';font-size:17px}}.ask summary .hand{{color:var(--green);font-size:20px}}.ask small{{float:right;color:var(--orange);font-size:14px}}
+.photo,.video{{margin:6px 0 20px;position:relative}}
+.photo img,.vbox img{{display:block;width:100%;object-fit:cover;border-radius:16px}}
+.ph{{border-radius:16px;background:repeating-linear-gradient(135deg,#ece6da 0 12px,#e4ddd0 12px 24px);display:grid;place-items:center;align-content:center;gap:6px;color:#9a948a;font-family:'LXGW WenKai'}}
+.ptag{{position:absolute;top:12px;left:12px;background:#262a3dcc;color:#fff;font-family:'LXGW WenKai';font-size:13px;border-radius:999px;padding:2px 10px}}
+.credit{{position:absolute;right:10px;top:12px;background:#000a;color:#fff;font-size:11.5px;border-radius:6px;padding:2px 8px;max-width:60%;text-align:right}}
+.photo figcaption,.video figcaption{{font-family:'LXGW WenKai';font-size:14px;color:var(--soft);line-height:1.65;margin-top:8px;display:grid}}
+.photo figcaption b,.video figcaption b{{color:var(--ink);font-weight:700}}.video figcaption span{{font-size:12.5px;color:var(--muted)}}
+.vbox{{position:relative;border-radius:16px;overflow:hidden}}.vbox::after{{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,#0008)}}
+.play{{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:var(--orange);display:grid;place-items:center;z-index:2;box-shadow:0 8px 24px #0005;border:4px solid #fff}}
+.dur{{position:absolute;right:12px;bottom:12px;z-index:2;color:#fff;background:#000a;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700}}
+.vsrc{{position:absolute;left:14px;bottom:12px;z-index:2;color:#fff;font-size:13px;font-weight:700}}
+.duo{{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}}.duo .photo{{margin-bottom:6px}}
+
 .sk{{font-family:Journal;font-size:20px}}.sk span{{font-family:'LXGW WenKai';font-weight:400;font-size:18px}}
 .voc{{list-style:none;margin:8px 0 0;padding:0}}.voc li{{padding:7px 0;border-bottom:1.5px dashed #e3ddd1}}.voc li:last-child{{border:0}}.voc b{{display:block;font-weight:600;font-size:15.5px}}.voc small{{font-family:'LXGW WenKai';font-size:13.5px;color:var(--soft)}}
 .tip p{{font-family:'LXGW WenKai';font-size:14.5px;line-height:1.75;color:var(--soft);margin-top:6px}}.tip b{{color:var(--ink)}}
@@ -182,42 +235,62 @@ footer{{background:#2e2b38;color:#d9d6e0;padding:22px 64px;display:flex;gap:28px
 <div><b>4</b><span><i>结果：</i>预算靠宪法 49.3 条于 12 月 18 日通过：冻结住房补助，收紧退休人员税收减免。</span></div></div>
 
 {H(1,'Pourquoi maintenant ?','为什么是现在？')}
-{P('Tout commence avec une sensation partagée : tout coûte plus cher. Le carburant, les courses, le loyer… et des salaires qui ne suivent pas. À partir du début du mois d’octobre, syndicats, médias et responsables politiques reprennent la même expression : la « lutte contre la <mark>vie chère</mark> ». Le mot n’est pas nouveau : en Outre-mer, il désigne depuis des décennies la colère contre des prix très élevés.','一切都始于一种普遍的感受：什么都变贵了。油价、买菜、房租……工资却没有跟上。从 10 月初开始，工会、媒体和政界人士都用上了同一个说法：“反生活太贵”。这个词并不新：在法国海外省，它几十年来一直用来形容人们对高物价的不满。')}
-{P('Au même moment, le gouvernement de Sébastien Lecornu prépare le budget 2027. Le 17 septembre, il annonce un effort d’environ 54 milliards d’euros. Les retraités sont mis à contribution, et les aides au logement (APL) ne seront pas revalorisées en 2027. Pour beaucoup, c’est <mark>la goutte d’eau qui fait déborder le vase</mark>.','与此同时，塞巴斯蒂安·勒科尔尼政府正在准备 2027 年预算。9 月 17 日，他宣布要节省约 540 亿欧元：退休人员要多出一份力，住房补助（APL）2027 年不再随物价上调。对很多人来说，这成了“压垮骆驼的最后一根稻草”。')}
+{P('Tout commence avec une sensation partagée : tout coûte plus cher. Le carburant, les courses, le loyer… et des salaires qui ne suivent pas. À partir du début du mois d’octobre, syndicats, médias et responsables politiques reprennent la même expression : la « lutte contre la <span class=w>vie chère</span> ». Le mot n’est pas nouveau : en Outre-mer, il désigne depuis des décennies la colère contre des prix très élevés.','一切都始于一种普遍的感受：什么都变贵了。油价、买菜、房租……工资却没有跟上。从 10 月初开始，工会、媒体和政界人士都用上了同一个说法：“反生活太贵”。这个词并不新：在法国海外省，它几十年来一直用来形容人们对高物价的不满。')}
+{P('Au même moment, le gouvernement de Sébastien Lecornu prépare le budget 2027. Le 17 septembre, il annonce un effort d’environ 54 milliards d’euros. Les retraités sont mis à contribution, et les aides au logement (APL) ne seront pas revalorisées en 2027. Pour beaucoup, c’est <span class=w-on id=w-goutte>la goutte d’eau qui fait déborder le vase</span>.','与此同时，塞巴斯蒂安·勒科尔尼政府正在准备 2027 年预算。9 月 17 日，他宣布要节省约 540 亿欧元：退休人员要多出一份力，住房补助（APL）2027 年不再随物价上调。对很多人来说，这成了“压垮骆驼的最后一根稻草”。')}
 
+{PHOTO('p1','<b>街头的游行队伍</b>反“生活太贵”的游行从 10 月中旬开始，周六的队伍里有“黄马甲”、学生和许多第一次上街的人。',440)}
 {H(2,'Deux rythmes, un même mot d’ordre','两种节奏，同一个口号')}
 {RHYTHM}
 {P('Le mouvement avance sur deux jambes. Le samedi, des collectifs citoyens, dont la coordination des « gilets jaunes », descendent dans la rue avec des lycéens et des étudiants. En semaine, ce sont les syndicats qui appellent à la grève. Leurs revendications se ressemblent : de meilleurs salaires, des services publics qui fonctionnent et un budget moins dur pour les ménages modestes.','这场运动靠“两条腿”走路。周六上街的是公民团体（包括“黄马甲”的协调组织），还有高中生和大学生；工作日则由工会号召罢工。他们的诉求大同小异：涨工资、保住正常运转的公共服务、让预算对普通家庭不那么严苛。')}
 
 {H(3,'Chronologie','时间线：从九月到圣诞前')}
 {LEG}{TLH}
+{VIDEO('v1',MEDIA.get('v1',{}).get('title','10 月 17 日 · 全国大游行现场'),MEDIA.get('v1',{}).get('src','YouTube'),MEDIA.get('v1',{}).get('dur','—'))}
 
 {H(4,'Combien étaient-ils ?','到底有多少人上街？')}
 <div class="chartbox">{CHART}<p class="note">单位：千人（k）。实色为内政部统计，虚线框为组织方（CGT 或活动发起方）公布；11 月 28 日和 12 月 19 日没有找到组织方的全国数字。</p></div>
-{P('Les chiffres varient toujours selon qui compte : le ministère de l’Intérieur donne des estimations prudentes, les syndicats des chiffres beaucoup plus hauts. Mais les deux séries racontent la même histoire : après le pic d’octobre et de début novembre, la mobilisation a nettement baissé en décembre.','人数总是取决于谁来数：内政部的估计偏保守，工会的数字高得多。但两组数字讲的是同一个故事：经过 10 月和 11 月初的高峰后，12 月的人数明显下降。')}
+{P('Les chiffres varient toujours selon qui compte<span class=tipdot>?</span> : le ministère de l’Intérieur donne des estimations prudentes, les syndicats des chiffres beaucoup plus hauts. Mais les deux séries racontent la même histoire : après le pic d’octobre et de début novembre, la mobilisation a nettement baissé en décembre.','人数总是取决于谁来数：内政部的估计偏保守，工会的数字高得多。但两组数字讲的是同一个故事：经过 10 月和 11 月初的高峰后，12 月的人数明显下降。')}
 
 {H(5,'La réponse du gouvernement','政府怎么回应')}
 {P('Le 13 novembre, Sébastien Lecornu reçoit les syndicats de fonctionnaires à Matignon. Il ouvre une discussion d’un mois, notamment sur la revalorisation des bas salaires, avec un nouveau rendez-vous fixé au 11 décembre. Mais le gouvernement refuse de dégeler le point d’indice, la principale demande des syndicats.','11 月 13 日，勒科尔尼在总理府接见公务员工会，开启为期一个月的讨论，重点是提高低工资，并约定 12 月 11 日再谈。但政府拒绝解冻工资指数点——这正是工会最主要的诉求。')}
-{P('Côté budget, le gouvernement n’a pas de majorité à l’Assemblée nationale. Il utilise donc l’article 49.3 de la Constitution, qui permet d’adopter un texte sans vote, sauf si une <mark>motion de censure</mark> renverse le gouvernement. Toutes les motions sont rejetées : le budget 2027 est définitivement adopté le vendredi 18 décembre.','预算方面，政府在国民议会没有多数，于是动用宪法第 49.3 条：法案可以不经表决就通过，除非议会用不信任动议推翻政府。所有不信任动议都被否决，2027 年预算于 12 月 18 日（周五）最终通过。')}
+{P('Côté budget, le gouvernement n’a pas de majorité à l’Assemblée nationale. Il utilise donc l’article 49.3<span class=tipdot id=t-493>?</span> de la Constitution, qui permet d’adopter un texte sans vote, sauf si une <span class=w>motion de censure</span> renverse le gouvernement. Toutes les motions sont rejetées : le budget 2027 est définitivement adopté le vendredi 18 décembre.','预算方面，政府在国民议会没有多数，于是动用宪法第 49.3 条：法案可以不经表决就通过，除非议会用不信任动议推翻政府。所有不信任动议都被否决，2027 年预算于 12 月 18 日（周五）最终通过。')}
 
 {HEMI}
+<div class="duo">{PHOTO('p2','<b>国民议会半圆形会场</b>577 名议员在这里辩论预算。今年没有任何一方占多数。',260)}{PHOTO('p3','<b>波旁宫</b>国民议会所在地，位于塞纳河左岸。',260)}</div>
 {H(6,'Ce qui change en 2027','2027 年会变的几件事')}
 {CARDH}
 {P('Le recul le plus commenté concerne l’abattement fiscal de 10 % des retraités : son plafond passe de 4 439 euros à 1 000 euros par foyer. Le gouvernement proposait 3 000 euros ; c’est le plafond voté par le Sénat qui a été retenu.','最受关注的是退休人员 10% 的税收减免：每户上限从 4439 欧元降到 1000 欧元。政府原本提议 3000 欧元，最后采用的是参议院投票通过的上限。')}
 
 {H(7,'Et maintenant ?','接下来呢？')}
 {P('Le texte doit encore passer devant le Conseil constitutionnel. Dans la rue, le mouvement s’est essoufflé depuis octobre, mais la colère n’a pas disparu : les salaires et le pouvoir d’achat resteront au cœur du débat en 2027.','预算还要经过宪法委员会审查。街头的人数比十月少了很多，但不满并没有消失：工资和购买力仍会是 2027 年的核心话题。')}
-<div class="end"><span>编辑部综合整理 · 数字来自法国内政部和主流媒体，见右侧来源</span><span>上一篇 · 下一篇 ›</span></div>
+{VIDEO('v2',MEDIA.get('v2',{}).get('title','12 月 19 日 · 圣诞前的最后一次大游行'),MEDIA.get('v2',{}).get('src','YouTube'),MEDIA.get('v2',{}).get('dur','—'),280)}
+<details class="ask"><summary><span class="hand">À vous</span> · 读后一问 <small>点开作答</small></summary></details>
+<div class="end"><span>编辑部综合整理 · 数字来自法国内政部和主流媒体 · 图片与视频来源见各自图注</span><span>上一篇 · 下一篇 ›</span></div>
 </article>
-<aside class="side">
-<section class="card"><p class="sk" style="color:var(--orange)">Vocabulaire · <span>本文表达</span></p><ul class="voc">{''.join(f'<li><b>{a}</b><small>{b}</small></li>' for a,b in VOC)}</ul></section>
-<section class="card tip"><p class="sk" style="color:var(--blue)">Le saviez-vous ? · <span>小知识</span></p>
-<p><b>49.3 是什么？</b>法国宪法第 49 条第 3 款：政府可以让一项法案不经国民议会表决直接通过。代价是议员可以提出不信任动议，如果过半数通过，政府就要下台。</p>
-<p><b>为什么有两个人数？</b>内政部和组织方各数各的，方法和立场都不同，差两三倍很常见。媒体通常两个都报。</p></section>
-<section class="card"><p class="sk" style="color:var(--green)">À vous · <span>读后一问</span></p>
-<div class="q"><p class="fr">Selon vous, pourquoi la mobilisation a-t-elle baissé en décembre ?</p><p>你觉得 12 月的人数为什么下降了？</p></div><div class="ans">用法语写两三句…</div></section>
-<section class="card"><p class="sk" style="color:#72557e">Sources · <span>来源</span></p><ul class="srcl">{''.join(f'<li>{s}</li>' for s in SRC)}</ul></section>
-</aside></div></main>
+<nav class="rail" aria-label="学习工具"><span class="rail-h hand">Outils</span>
+<button data-tab="voc" class="rb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h4"/></svg><span>本文表达</span><b>10</b></button>
+<button data-tab="tip" class="rb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg><span>小知识</span><b>3</b></button>
+<button data-tab="q" class="rb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><span>读后一问</span></button>
+<button data-tab="src" class="rb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>来源</span><b>9</b></button>
+<span class="rail-tip">点开看<br>不用就收起</span></nav>
+</div></main>
+<aside class="drawer" aria-label="学习工具面板"><div class="dr-head"><div class="dr-tabs"><button data-tab="voc">本文表达</button><button data-tab="tip">小知识</button><button data-tab="q">读后一问</button><button data-tab="src">来源</button></div><button class="dr-x" aria-label="收起">✕</button></div>
+<section data-panel="voc"><p class="sk" style="color:var(--orange)">Vocabulaire · <span>本文表达</span></p><p class="dr-note">点文中带虚线的词，也能单独查看</p><ul class="voc">{''.join(f'<li><div><b>{a}</b><small>{b}</small></div><span class="spk">🔊</span></li>' for a,b in VOC)}</ul><button class="dr-btn">全部加入生词本</button></section>
+<section data-panel="tip"><p class="sk" style="color:var(--blue)">Le saviez-vous ? · <span>小知识</span></p>
+<div class="tipc"><b>49.3 是什么？</b><p>法国宪法第 49 条第 3 款：政府可以让一项法案不经国民议会表决直接通过。代价是议员可以提出不信任动议，如果过半数通过，政府就要下台。</p></div>
+<div class="tipc"><b>为什么有两个人数？</b><p>内政部和组织方各数各的，方法和立场都不同，差两三倍很常见。媒体通常两个都报。</p></div>
+<div class="tipc"><b>“vie chère” 从哪来？</b><p>这个说法在法国海外省用了几十年，指当地物价远高于本土。2026 年秋天被全国借用。</p></div></section>
+<section data-panel="q"><p class="sk" style="color:var(--green)">À vous · <span>读后一问</span></p><div class="q"><p class="fr">Selon vous, pourquoi la mobilisation a-t-elle baissé en décembre ?</p><p>你觉得 12 月的人数为什么下降了？</p></div><div class="ans">用法语写两三句…</div><button class="dr-btn">提交，看参考思路</button></section>
+<section data-panel="src"><p class="sk" style="color:#72557e">Sources · <span>来源</span></p><ul class="srcl">{''.join(f'<li>{x}</li>' for x in SRC)}</ul></section>
+</aside>
+<script>
+const POPS={{'w-goutte':['Expression','la goutte d’eau qui fait déborder le vase','压垮骆驼的最后一根稻草（字面：让水杯溢出的那一滴水）','« Cette hausse, c’est la goutte d’eau qui fait déborder le vase. »',0],
+'t-493':['Le saviez-vous ?','L’article 49.3','宪法第 49 条第 3 款：政府可以让法案不经表决通过；议员可用不信任动议回击，过半数则政府下台。','2027 年预算靠它在 12 月 16 日、18 日先后通过。',1]}};
+function pop(id){{const el=document.getElementById(id);if(!el)return;const [k,h,z,e,b]=POPS[id];const d=document.createElement('span');d.className='pop';d.innerHTML=`<span class="pk ${{b?'b':''}}">${{k}}</span><h4>${{h}}</h4><span class="pz">${{z}}</span><p class="pe">${{e}}</p>`+(b?'<span class="pa"><span>在侧栏查看更多小知识</span></span>':'<span class="pa"><span class="pri">+ 生词本</span><span>🔊 听</span></span>');if(b){{d.classList.add('r');d.style.right='-12px'}}else d.style.left='-14px';d.style.top='calc(100% + 12px)';el.appendChild(d)}}
+function openTab(t){{document.body.classList.add('dr-open');document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('on',p.dataset.panel===t))}}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));document.querySelector('.dr-x').onclick=()=>document.body.classList.remove('dr-open');
+const q=new URLSearchParams(location.search);if(q.get('tab'))openTab(q.get('tab'));if(q.get('pop'))pop(q.get('pop'));
+</script>
 <footer><span class="hand">Maison Noix</span><span>关于我们</span><span>投稿与纠错</span><span>新闻来源说明</span><span>联系我们</span></footer>
 </html>'''
 open(os.path.join(S,'manif.html'),'w').write(html)
