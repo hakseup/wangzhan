@@ -128,7 +128,7 @@ nav{{display:flex;gap:26px;margin-left:16px;flex:1}}nav a{{font-family:'LXGW Wen
 .hero .sub{{font-family:'LXGW WenKai';font-size:19px;letter-spacing:.05em;margin-top:6px}}
 .meta{{font-family:'LXGW WenKai';font-size:16px;letter-spacing:.05em;text-align:right}}
 .grid{{background-color:var(--mint);background-image:linear-gradient(var(--mint-line) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--mint-line) 1.5px,transparent 1.5px);background-size:68px 52px;padding:24px 0 40px}}
-.cols{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,980px) minmax(0,1fr);gap:0 26px;align-items:start}}.cols>article{{grid-column:2}}
+.cols{{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:0 24px;align-items:start}}.cols>article{{grid-column:1}}
 .card{{background:var(--paper);border:2.5px solid var(--ink);border-radius:26px 30px 26px 23px;padding:28px 34px}}
 .side .card{{border:0;border-radius:22px;box-shadow:0 6px 20px #2f4a3d14;padding:22px 24px}}
 .tools{{display:flex;gap:10px;margin-bottom:18px}}.tools span{{border:2px solid var(--ink);border-radius:999px;padding:5px 15px;font-size:14px;font-weight:700}}.tools .dark{{background:var(--ink);color:#fff}}.tools .sp{{flex:1;border:0}}
@@ -173,7 +173,7 @@ mark{{background:#fde3b8;border-radius:4px;padding:0 3px}}
 .quote{{border-left:4px solid var(--orange);padding:4px 0 4px 18px;margin:6px 0 18px}}.quote .fr{{font-size:20px;font-weight:600;color:#4b2f4e}}
 .end{{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:18px;border-top:2px dashed #e3ddd1;font-family:'LXGW WenKai';font-size:14px;color:var(--muted)}}
 
-.rail{{grid-column:3;justify-self:start;position:sticky;top:20px;display:grid;gap:8px;justify-items:center;background:var(--paper);border-radius:22px;padding:14px 8px;box-shadow:0 6px 20px #2f4a3d1c;width:84px}}
+.rail{{grid-column:2;justify-self:start;position:sticky;top:20px;display:grid;gap:8px;justify-items:center;background:var(--paper);border-radius:22px;padding:14px 8px;box-shadow:0 6px 20px #2f4a3d1c;width:84px}}
 .rail-h{{font-size:15px;color:var(--muted)}}
 .rb{{all:unset;cursor:pointer;display:grid;justify-items:center;gap:4px;width:68px;padding:10px 0 8px;border-radius:16px;color:var(--soft);position:relative}}
 .rb span{{font-family:'LXGW WenKai';font-size:13px;line-height:1.2;text-align:center}}
